@@ -55,7 +55,7 @@ En **Nueva partida**, pulsa ↑ desde «Mapa» para ir a la fila **Modo**. Cambi
 
 ## Perfil y equipo
 
-Pulsa **R en el menú principal** para ajustar por separado la sensibilidad horizontal y vertical, la ayuda de puntería individual y el acabado. A guarda y B cancela. La ayuda amplía el margen de acierto y está desactivada en Link.
+Pulsa **R en el menú principal** para ajustar por separado la sensibilidad horizontal y vertical, la ayuda de puntería individual y el acabado. A guarda y B cancela.
 
 El perfil guarda bajas, muertes, mejor racha, récord de bajas por mapa y medallas por tiro a la cabeza, plantado, desactivación y racha de tres. Los rangos avanzan a las 3, 12, 30 y 75 bajas. A las 3, 12 y 30 se desbloquean los acabados Ámbar, Glaciar y Rubí. Conserva el archivo de guardado de 32 KiB junto a la ROM. Al actualizar, inicia la ROM desde el arranque y evita cargar estados de otra versión.
 
@@ -89,6 +89,8 @@ Todas las capturas proceden de la ROM en mGBA.
 | Mantener R y soltar | Preparar y lanzar una granada |
 | L + ↑ / ↓ | Apuntar hacia arriba o hacia abajo |
 | L + ← / → | Desplazarse de lado |
+| Mantener L sin cruceta | Asistencia vertical si está habilitada |
+| L + R simultáneos sin cruceta | Poner o quitar el silenciador de M4A1 o USP |
 | Toque en L | Centrar la vista o activar y quitar el zoom de un rifle con óptica |
 | L + Select | Volver al arma anterior fuera de Gun Game |
 | Toque en Select | Cambiar de arma |
@@ -102,6 +104,28 @@ En la pausa individual, **L** abre el marcador y **← / →** alternan entre ó
 | ![Vista de la AK-47 en la armería](img/armeria.png) | ![Ajustes de forma, color y tamaño de la mira](img/mira.png) |
 
 La armería permite probar las animaciones de las 24 armas de fuego, el cuchillo, el escudo con USP, las granadas y la C4. La tienda respeta las restricciones de cada equipo. Puedes llevar una granada HE, dos flash y una de humo. Las granadas rebotan, la HE causa daño por proximidad, la flash deslumbra y el humo tapa la visión de jugadores y bots.
+
+## Ayuda de mira
+
+1. En el menú principal pulsa **R** para entrar en **Perfil y ajustes**.
+2. Pulsa **↓ dos veces**. En **Ayuda de mira L**, elige **Sí** con → y guarda con **A**.
+3. En partida, alinea la mira horizontalmente con un enemigo y mantén **L** sin tocar la cruceta unos **0,3 segundos**. Cuando aparezca **FIJADO**, la mira ajustará la altura hacia el torso. Mantén L y pulsa **R** para disparar.
+
+La ayuda empieza desactivada y solo funciona en solitario. **AYUDA** indica que busca un enemigo visible. El humo bloquea la detección. Para corregir la altura a mano usa **L + ↑ / ↓**. Suelta L y vuelve a mantenerlo para recuperar la asistencia.
+
+| Activación | Antes de mantener L | Con asistencia vertical |
+|---|---|---|
+| ![Ayuda de mira activada](img/ayuda.png) | ![Mira por encima del objetivo](img/antes.png) | ![Mira ajustada al torso](img/asistida.png) |
+
+## Silenciadores
+
+Con la **M4A1** o la **USP** equipada, pulsa **L y R a la vez** sin tocar la cruceta. Espera a que termine la animación. Repite el gesto para quitar el silenciador. Cada arma conserva su ajuste al cambiar de arma. El silenciador reduce el ruido y elimina el fogonazo.
+
+Si ya estás usando la asistencia, suelta L antes de pulsar ambos botones juntos. Con L mantenido y la ayuda activa, R dispara.
+
+![M4A1 y USP sin silenciador, con silenciador, en disparo y en recarga](img/silenciadores.png)
+
+Arriba se ve la M4A1 y abajo la USP. De izquierda a derecha se muestran el arma sin silenciador, con silenciador, al disparar y al recargar.
 
 ## Visor y combate
 
@@ -160,7 +184,7 @@ La media de movimiento pasó de **15,18 a 15,43 FPS** y la de combate de **16,10
 Archivo `CS16-GBA.gba` de 33 554 432 bytes. Huella SHA-256
 
 ```text
-d28047b42a3c66aca325d02377c4fb0a2c2e5fd8fc20d4f4d5cb93bd2e62e2c4
+4bbb9123aa4da04cfe6917c2837d036de94277d6720183d5bb227a09f746f5fd
 ```
 
 </details>
