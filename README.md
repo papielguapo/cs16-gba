@@ -5,9 +5,11 @@
 Adaptación no oficial de Counter-Strike 1.6 para Game Boy Advance. Juega rondas de desactivación de bomba en ocho mapas clásicos, con equipos de uno, dos o tres jugadores por bando. Puedes jugar en solitario con bots o probar el modo local para dos consolas.
 
 <p align="center">
-  <img src="img/inicio.png" width="46%" alt="Menú principal con el fondo de Counter-Strike 1.6">
+  <img src="img/intro.gif" width="46%" alt="Animación de papielguapo · vibe coding :) y pantalla de inicio de CS 1.6">
   <img src="img/dust2.png" width="46%" alt="Salida terrorista de Dust 2 con AK-47">
 </p>
+
+La animación de **papielguapo · vibe coding :)** aparece antes del [menú principal](img/inicio.png). Pulsa cualquier botón para saltarla.
 
 ## Primera partida
 
@@ -86,7 +88,7 @@ Start pausa la partida para los dos. En la pausa, Start reanuda y B sale. Si la 
 Archivo `CS16-GBA.gba` de 33 554 432 bytes. Huella SHA-256
 
 ```text
-8dcfa6fca52b39093d3c73fcb90d2ec499dcb0a3f4c16e183b18144087866213
+59866ceac5660e73aed027e5fcb996795eefa1a9ee98c44d811e462d1ff8f216
 ```
 
 </details>
