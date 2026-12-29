@@ -1,13 +1,24 @@
 # CS 1.6 para Game Boy Advance
 
-**[Descargar CS16-GBA.gba · 32 MiB](https://raw.githubusercontent.com/papielguapo/cs16-gba/main/CS16-GBA.gba)** · [Mapas](#mapas) · [Controles](#controles) · [Cable Link](#cable-link) · [Rendimiento](#rendimiento)
+**[Descargar CS16-GBA.gba · 32 MiB](https://raw.githubusercontent.com/papielguapo/cs16-gba/main/CS16-GBA.gba)** · **[▶ Ver partida · 1:21](https://raw.githubusercontent.com/papielguapo/cs16-gba/main/video/CS16-GBA-Dust2.mp4)** · [Mapas](#mapas) · [Controles](#controles) · [Cable Link](#cable-link) · [Rendimiento](#rendimiento)
 
 Adaptación no oficial de Counter-Strike 1.6 para Game Boy Advance. Juega rondas de desactivación de bomba en ocho mapas clásicos, con equipos de uno, dos o tres jugadores por bando. Puedes jugar en solitario con bots o probar el modo local para dos consolas.
 
 <p align="center">
   <img src="img/intro.gif" width="46%" alt="Animación de papielguapo · vibe coding :) y pantalla de inicio de CS 1.6">
-  <img src="img/dust2.png" width="46%" alt="Salida terrorista de Dust 2 con AK-47">
+  <a href="https://raw.githubusercontent.com/papielguapo/cs16-gba/main/video/CS16-GBA-Dust2.mp4"><img src="img/dust2.png" width="46%" alt="Ver la partida en Dust 2 con la AK-47"></a>
 </p>
+
+**[▶ Ver la demostración en Dust 2](https://raw.githubusercontent.com/papielguapo/cs16-gba/main/video/CS16-GBA-Dust2.mp4)** · MP4 con sonido · 13 MB
+
+| Tiempo | Escena |
+|---|---|
+| 0:00 | Intro, ajustes de mira, selección de equipo y compras |
+| 0:27 | Dos bajas con la AK-47, retroceso a cámara lenta y recarga |
+| 0:38 | Granada HE, flash y humo |
+| 1:03 | Plantado en A y desactivación con kit desde el lado CT |
+
+Grabado en mGBA. Para mostrar ambas perspectivas, se prepararon las posiciones de los bots y el acceso a la zona A. **Aviso de destello blanco en 0:50** por la granada flash.
 
 La animación de **papielguapo · vibe coding :)** aparece antes del [menú principal](img/inicio.png). Pulsa cualquier botón para saltarla.
 
