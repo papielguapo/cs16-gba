@@ -77,23 +77,31 @@ Start pausa la partida para los dos. En la pausa, Start reanuda y B sale. Si la 
 
 ## Rendimiento
 
-La media en movimiento subió de **10,74 a 13,26 FPS (+23,5 %)**. Los ocho mapas mejoraron, pero ninguno alcanzó los 30 FPS de media. Las cifras corresponden a recorridos cortos en mGBA y pueden variar según la zona, el ángulo y la actividad de la partida. Falta medir el rendimiento en una GBA física.
+Los ocho mapas ganaron fluidez en mGBA. La media en movimiento pasó de **13,26 a 15,18 FPS (+14,5 %)**. En las pruebas de combate pasó de **14,09 a 16,10 FPS**. Ningún mapa alcanzó los 30 FPS de media en movimiento.
 
-| Mapa | Media anterior | Media actual | Al caminar | Al girar |
-|---|---:|---:|---:|---:|
-| Dust 2 | 9,96 | **11,95** | 11,95 | 11,95 |
-| Inferno | 10,24 | **12,23** | 13,27 | 11,45 |
-| Aztec | 10,24 | **13,08** | 13,94 | 12,44 |
-| Nuke | 12,51 | **15,36** | 11,95 | 17,92 |
-| Train | 10,81 | **12,80** | 10,62 | 14,43 |
-| Dust | 10,81 | **13,65** | 11,28 | 15,43 |
-| Cobblestone | 9,10 | **11,66** | 11,28 | 11,95 |
-| Vertigo | 12,23 | **15,36** | 13,27 | 16,92 |
-| **Media** | **10,74** | **13,26** | **12,19** | **14,06** |
+| Mapa | Movimiento anterior | Movimiento actual | Caminar | Girar | Combate |
+|---|---:|---:|---:|---:|---:|
+| Dust 2 | 11,95 | **13,65** | 13,27 | 13,94 | 15,13 |
+| Inferno | 12,23 | **14,22** | 15,26 | 13,44 | 14,63 |
+| Aztec | 13,08 | **14,22** | 15,26 | 13,44 | 14,98 |
+| Nuke | 15,36 | **18,49** | 13,27 | 22,40 | 19,31 |
+| Train | 12,80 | **14,79** | 12,61 | 16,43 | 17,32 |
+| Dust | 13,65 | **15,36** | 12,61 | 17,42 | 15,78 |
+| Cobblestone | 11,66 | **13,37** | 11,95 | 14,43 | 15,38 |
+| Vertigo | 15,36 | **17,35** | 15,26 | 18,91 | 16,23 |
+| **Media** | **13,26** | **15,18** | **13,69** | **16,30** | **16,10** |
 
-**Cómo se midió.** Se comparó la versión `174bec4` con esta ROM en mGBA `0.11-199-0756cfb`. En cada mapa se avanzó durante 90 refrescos y se giró durante 120, con los mismos puntos de salida para ambas versiones. Las dos últimas columnas corresponden a la ROM actual. Las medias ponderan el tiempo de cada prueba. Para evitar contar imágenes repetidas, se contaron por separado los fotogramas presentados, los cambios de imagen y los cambios de cámara. Se usó el valor más bajo de los tres en cada recorrido.
+Las cifras están en FPS. Las tres últimas columnas corresponden a la ROM actual. El rendimiento cambia según la zona, la cámara y lo que ocurre en la partida. Falta medirlo en una GBA física.
 
-**Calidad de imagen.** El motor descarta antes la geometría que queda fuera de vista y acelera la proyección y el dibujo de texturas en ensamblador ARM. Se conserva la escena 3D de 120 × 80 ampliada a 240 × 160, con armas e interfaz a resolución completa. En 224 vistas de prueba, 28 por mapa, coincidieron la imagen completa y los valores de profundidad al fijar la cámara, los bots, el reloj y el contador de FPS. Durante la partida, el contador verde mide los fotogramas presentados por el juego.
+**Movimiento.** Se comparó la versión [`1ae7f47`](https://github.com/papielguapo/cs16-gba/commit/1ae7f4725249f9b1668c91193ff31fa3f042932c) con esta ROM en mGBA `0.11-199-0756cfb`. En cada mapa se caminó durante 90 refrescos y se giró durante 120, desde las mismas salidas en ambas versiones. Las medias ponderan el tiempo de cada prueba.
+
+**Combate.** Se jugaron 16 secuencias por versión con bots, una por equipo y mapa. En cada secuencia se combinaron giros, desplazamientos, saltos, agachadas, disparos y una recarga durante 600 refrescos, unos 10 segundos. Esta medición es independiente de la de movimiento.
+
+**Contador.** El número verde indica los fotogramas que presenta el juego. Para las pruebas también se contaron los cambios de imagen y de cámara. Se usó el valor más bajo de los tres en cada recorrido para evitar contar imágenes repetidas.
+
+**Gráficos.** El motor descarta antes las superficies fuera de campo. Amplía directamente en memoria de vídeo las zonas sin elementos superpuestos y compone aparte los bloques de 16 × 2 píxeles que contienen armas, personajes o interfaz. La escena 3D mantiene sus 120 × 80 píxeles ampliados a 240 × 160. Las manos, las armas y la interfaz siguen a resolución completa.
+
+En 224 vistas con la cámara, los bots, el reloj y el contador de FPS en las mismas condiciones, tanto la imagen como la profundidad coincidieron con la versión anterior. Otras 3.402 comparaciones de armas y animaciones dieron la misma imagen con ambos métodos de composición.
 
 ## Pruebas y límites
 
@@ -107,7 +115,7 @@ La media en movimiento subió de **10,74 a 13,26 FPS (+23,5 %)**. Los ocho mapas
 Archivo `CS16-GBA.gba` de 33 554 432 bytes. Huella SHA-256
 
 ```text
-6fd7782cb597be12948e3954c700b2f4ea98ad2cb6b2a607995650d5e2772dc1
+a1216a6db974ee962a4cae4265a0dbea1d9f6730460d7b001d3b7e5b615f155c
 ```
 
 </details>
