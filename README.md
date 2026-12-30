@@ -11,7 +11,19 @@ Juega en Dust II con bots, rescata a los cuatro rehenes de Assault o monta un 2 
 
 [Primera partida](#primera-partida) · [Controles](#controles) · [Armería](#armería) · [Mapas](#mapas) · [Modos](#modos-de-juego) · [Cable Link](#cable-link) · [Rendimiento](#rendimiento)
 
-<!-- SKIN_EDITOR -->
+## Skin Studio para Windows
+
+**[Descargar el editor .exe](https://github.com/papielguapo/cs16-gba/releases/download/skin-studio-v1.0.0/CS16-Skin-Studio.exe)** · [Pack con la ROM y el editor](https://github.com/papielguapo/cs16-gba/releases/download/skin-studio-v1.0.0/CS16-Skin-Studio-win64.zip) · [Guía y código del editor](skin-studio/)
+
+Abre la ROM original de Link4. Arrastra un `v_*.mdl` de CS 1.6 o un ZIP y elige su destino. Puedes añadir varias skins a una misma arma. Pulsa **Calcular** para comprobar si caben y **Compilar ROM** para crear una copia. En esa copia entra en **Armería**, elige el arma y pulsa **Select** para ir cambiando de skin. El juego recuerda tu elección.
+
+<a href="skin-studio/"><img src="img/link4/studio.png" width="840" alt="Vista previa del Butterfly en Skin Studio, con controles de posición y secuencia"></a>
+
+| Cuchillo clásico | Butterfly Vanilla | Butterfly Fade importado |
+|:---:|:---:|:---:|
+| ![Clásico](img/link4/skin-classic.png) | ![Vanilla](img/link4/skin-vanilla.png) | ![Fade](img/link4/skin-fade.png) |
+
+El límite es de 15 variantes importadas por arma, según el espacio disponible. Los personajes se eligen en Windows, uno por bando. **Ampliar espacio** es opcional y reduce las poses distintas de recarga y desenfunde de las armas de serie. Las capturas muestran una prueba con los modelos de alton1k y crazyPigeon. Las descargas públicas no incluyen sus paquetes de skins.
 
 ## Primera partida
 

@@ -1,0 +1,336 @@
+diff --git a/advance.c b/advance.c
+--- a/advance.c
++++ b/advance.c
+@@ -573,5 +573,10 @@
+ extern const u16 flamesdata[];
+-void muzzlefx(void){
++SKFN void muzzlefx(void){
+  if(act!=SHOT||actage>3||!muzzle[gun][0])return;
+  int x=muzzle[gun][0]-16,y=muzzle[gun][1]-16;
++ const Variant*v=activeSkin[gun];
++ if(v){
++  if(!hasFlash(v))return;
++  x=v->flashX-16;y=v->flashY-16;
++ }
+  const u16*p=flamesdata+(shotno&3)*1024;
+@@ -597,3 +602,3 @@
+  }else{
+-  if(hp&&inspect)examine();else if(hp){weapon(modelid(gun),act,actage);if(skin&&modelid(gun)!=30)paintmetal();if(silenced())cantube();else muzzlefx();}else spectator();
++  if(hp&&inspect)examine();else if(hp){weapon(modelid(gun),act,actage);if(skin&&!activeSkin[gun]&&modelid(gun)!=30)paintmetal();if(silenced()){if(!activeSkin[gun])cantube();}else muzzlefx();}else spectator();
+  }
+@@ -654,3 +659,3 @@
+ int main(void){
+- init();modePlayers=2;modeSkill=modeTime=1;modeFuse=2;fontprep();intro();size=dynamic=1;gap=2;saveopts(0);saveopts(1);persist(0);syncstats(0);previewmap();
++ init();modePlayers=2;modeSkill=modeTime=1;modeFuse=2;fontprep();intro();size=dynamic=1;gap=2;saveopts(0);saveopts(1);persist(0);packOptions(0);syncstats(0);previewmap();
+  int repaint=1,holdkey=0,repeat=0;
+diff --git a/classic.h b/classic.h
+--- a/classic.h
++++ b/classic.h
+@@ -30,3 +30,3 @@
+ const char*const* const modetext[]={0,teamsize,skilltext,startcash,rlength,flength,formatNames};
+-const char*const mainchoices[]={"Nueva partida","Cable Link  /  2P","Armería","Opciones de mira","Controles"};
++const char*const mainchoices[]={"Nueva partida","Cable Link  /  2-4P","Armería","Opciones de mira","Controles"};
+ const u8 listarms[]={0,1,15,16,17,18,19,20,21,22, 2,3,4,5,6,7, 8,9, 10,11,12,13,14, 23, 24, 25,26,27, 28,29};
+diff --git a/comp.h b/comp.h
+--- a/comp.h
++++ b/comp.h
+@@ -62,2 +62,19 @@
+ }
++/* Imported silhouettes vary. Start with the HUD-only mask and include
++   every touched 16x2 strip in this exact pose. Reuse it while stationary. */
++static SKFN const u16* skinMask(void){
++ static u16 custom[160] __attribute__((aligned(4)));
++ static const u16* last;
++ const u16 *p=skinPose(gun,act,actage);
++ if(last!=p){
++  last=p;
++  for(int j=0;j<80;j++)custom[j]=initialbits[60][j];
++  int n=p[0];p+=2+p[1];
++  while(n--){
++   int off=*p++,width=*p++,y=off/240,x=off-y*240;
++   custom[y>>1]|=(1<<((x+width+15)>>4))-(1<<(x>>4));
++  }
++ }
++ return custom;
++}
+ static void prepare(void){
+@@ -66,4 +83,9 @@
+  if(!direct){expand();return;}
+- R32(0xd4)=(u32)initialbits[(act||modelid(gun)==30)?60:gun+team*30];R32(0xd8)=(u32)touchbits;R32(0xdc)=0x84000000|80;
++ const u16 *bits=activeSkin[gun]?skinMask():initialbits[(act||modelid(gun)==30)?60:gun+team*30];
++ R32(0xd4)=(u32)bits;R32(0xd8)=(u32)touchbits;R32(0xdc)=0x84000000|80;
+  setblocks();if(RESCUE)folkblocks();
++ if(act==SHOT&&actage<=3){
++  const Variant*v=activeSkin[gun];
++  if(v&&hasFlash(v))coverrect(v->flashX-16,v->flashY-16,32,32);
++ }
+  if(installing||silenced())canmask();
+diff --git a/effects.h b/effects.h
+--- a/effects.h
++++ b/effects.h
+@@ -61,5 +61,4 @@
+ EXTRA void paintmetal(void){
+- extern const u32 idledata[];
+  const u16*run;int n;
+- int raw=!act&&idledata[gun+team*30];if(raw){run=(const u16*)((const u8*)idledata+idledata[gun+team*30]);n=500;}
++ int raw=!act&&idleCache[gun+team*30];if(raw){run=idleCache[gun+team*30];n=500;}
+  else{
+diff --git a/gba.h b/gba.h
+--- a/gba.h
++++ b/gba.h
+@@ -155,5 +155,8 @@
+ extern const u32 idledata[];
++#include "variants.h"
+ extern int team; FAST __attribute__((minsize)) void weapon(int gun,int act,int elapsed){
+- if(!act&&gun!=30&&idledata[gun+team*30]){
+-  const u16*p=(const u16*)((const u8*)idledata+idledata[gun+team*30]);
++ const u16*p;
++ if(activeSkin[gun])p=skinPose(gun,act,elapsed);
++ else if(!act&&gun!=30&&idleCache[gun+team*30]){
++  p=idleCache[gun+team*30];
+   while(*p!=65535){
+@@ -169,5 +172,7 @@
+  }
+- struct Clip c=clips[gun][act];
+- int idx=c.first+min(c.count-1,(elapsed*c.count)/c.duration);
+- const u16 *p=(const u16*)(animdata+offsets[idx]);
++ else{
++  struct Clip c=clips[gun][act];
++  int idx=c.first+min(c.count-1,(elapsed*c.count)/c.duration);
++  p=(const u16*)(animdata+offsets[idx]);
++ }
+  int lines=*p++,nc=*p++;
+diff --git a/hits.h b/hits.h
+--- a/hits.h
++++ b/hits.h
+@@ -84,2 +84,3 @@
+ PLUS void examine(void){
++ if(activeSkin[gun]){weapon(gun,4,246-inspect);return;}
+  if(modelid(gun)!=30){weapon(modelid(gun),DRAW,(90-inspect)*clips[gun][DRAW].duration/90);return;}
+diff --git a/menuinput.h b/menuinput.h
+--- a/menuinput.h
++++ b/menuinput.h
+@@ -65,3 +65,5 @@
+  }else if(state==ARMORY){
+-  if((tap&SELECT)&&listarms[sel]==24){butterfly^=1;persist(1);startdemo(DRAW);return;}
++  if((tap&SELECT)&&(listarms[sel]==24||skinCount[listarms[sel]])){
++   nextSkin(listarms[sel]);if(listarms[sel]==24)persist(1);startdemo(DRAW);return;
++  }
+   if(tap&B){team=demoteam;home();uisound(2);return;}
+diff --git a/play.h b/play.h
+--- a/play.h
++++ b/play.h
+@@ -20,3 +20,3 @@
+   else if(dir&RIGHT){if(!act&&gun!=28)pickup();}
+-  else if(!act&&gun!=28){inspectGun=gun;inspect=modelid(gun)==30?246:90;scope=0;worlddirty=1;}
++  else if(!act&&gun!=28){inspectGun=gun;inspect=modelid(gun)==30||activeSkin[gun]?246:90;scope=0;worlddirty=1;}
+  }
+diff --git a/pro.h b/pro.h
+--- a/pro.h
++++ b/pro.h
+@@ -21,3 +21,3 @@
+  volatile u8*r=(volatile u8*)0xe000040;
+- if(!save){hsens=vsens=2;assist=skin=butterfly=0;if(r[0]!=86||r[1]!=7)return;}
++ if(!save){hsens=vsens=2;assist=skin=0;if(r[0]!=86||r[1]!=7)return;}
+  for(int j=0;j<20;j++){
+@@ -31,3 +31,3 @@
+  if(save){r[47]=0xab;r[48]=autoTake;}else autoTake=(r[47]==0xab&&r[48]<=2)?r[48]:0;
+- if(save&&statdelay)syncstats(1);if(!save)butterfly=r[42]==0xb7&&r[43]==1;
++ if(save&&statdelay)syncstats(1);if(!save&&!hasPack)butterfly=r[42]==0xb7&&r[43]==1;
+  if(save){r[42]=0xb7;r[43]=butterfly;r[1]=7;r[0]=86;}
+diff --git a/skinui.h b/skinui.h
+new file mode 100644
+--- /dev/null
++++ b/skinui.h
+@@ -0,0 +1,52 @@
++/* The shop uses the same pose as the armory, scaled inside the 90x39 preview.
++   Keep the base purchase prices, class and team limitations unchanged. */
++static SKFN const char *skinLabel(int w,int maxWidth){
++ static char label[17];
++ const Variant*v=activeSkin[w];
++ if(!v)return w==24?(butterfly?"Butterfly":"Clásico"):"Original";
++ int n=0;
++ while(n<16&&v->name[n]){
++  unsigned c=(u8)v->name[n];
++  label[n++]=(c>=32&&c<=126)?c:'?';
++ }
++ label[n]=0;
++ if(!n)return "Personalizada";
++ while(n&&ui(0,0,label,-1)>maxWidth)label[--n]=0;
++ return label;
++}
++static SKFN void skinBanner(int w){
++ int n=skinCount[w]+1-noBase[w]+(w==24);
++ int idx=picked[w];
++ if(w==24)idx=butterfly?1:idx?idx+1:0;
++ idx+=1-noBase[w];
++ int y=firearm(w)?69:56;
++ shade(4,y,111,30);
++ ui(10,y+2,n==1?"Skin equipada":"Select   Skin",YELLOW);
++ if(n>1){
++  numberui(76,y+2,idx,PAPER);ui(91,y+2,"/",MUTED);numberui(97,y+2,n,PAPER);
++ }
++ ui(10,y+15,skinLabel(w,100),PAPER);
++}
++static SKFN void skinPreview(int item){
++ const u16*p=skinPose(item,0,0);
++ const u16*colors=p+2,*run=colors+p[1],*raw=run+2*p[0];
++ const u8*indices=(const u8*)(raw+1+*raw);raw++;
++ int x0=240,x1=0,y0=160,y1=0;
++ for(int j=0;j<p[0];j++){
++  int off=run[j*2],y=off/240,x=off-y*240;
++  x0=min(x0,x);y0=min(y0,y);x1=max(x1,x+run[j*2+1]);y1=max(y1,y+1);
++ }
++ if(x1<=x0||y1<=y0)return;
++ int scale=min(256,min(89*256/(x1-x0),38*256/(y1-y0)));
++ int l=180-((x1-x0)*scale>>9),t=56-((y1-y0)*scale>>9);
++ for(int j=0;j<p[0];j++){
++  int off=*run++,n=*run++,y=off/240,x=off-y*240;
++  u16 *row=screen+(t+((y-y0)*scale>>8))*240+l;
++  int u=(x-x0)*scale;
++  while(n--){
++   int k=*indices++,v=k==255?*raw++:colors[k];
++   if(team&&(v&32768)){int g=(v>>5)&31,z=g>10?(g-8)>>1:1;v=RGB(z-1,z,z+2);}
++   row[u>>8]=v;u+=scale;
++  }
++ }
++}
+diff --git a/storefront.h b/storefront.h
+--- a/storefront.h
++++ b/storefront.h
+@@ -64,2 +64,3 @@
+ }
++#include "skinui.h"
+ __attribute__((minsize,noinline)) __attribute__((section(".more"))) void shopview(void){
+@@ -84,5 +85,7 @@
+  }
+- centerui(180,20,rifleZoom(item)?"L   Zoom 2x":dualOptic(item)?"L   Zoom 2x / 4x":family(item),GOLD);
++ int custom=item<30&&activeSkin[item];
++ centerui(180,20,custom?skinLabel(item,94):rifleZoom(item)?"L   Zoom 2x":dualOptic(item)?"L   Zoom 2x / 4x":family(item),GOLD);
+  rect(132,35,96,43,WELL);bevel(132,35,96,43,0);
+- if(item!=32)pic(135,37,90,39,UI_ITEMS+item*90*39*2);
++ if(custom)skinPreview(item);
++ else if(item!=32)pic(135,37,90,39,UI_ITEMS+item*90*39*2);
+  else {centerui(180,43,"Munición para",PAPER);centerui(180,57,"ambas armas",PAPER);}
+@@ -112,5 +115,6 @@
+  ui(10,27,w==28||side[w]==1?"Terroristas":side[w]==2?"Antiterroristas":"Ambos equipos",WHITE);
+- if(w==24||w==28)ui(10,40,w==24?(butterfly?"Vanilla":"Clásico"):"Objetivo",GOLD);
++ if(w==24||w==28)ui(10,40,w==24?(activeSkin[w]?"Personalizado":butterfly?"Vanilla":"Clásico"):"Objetivo",GOLD);
+  else{ui(10,40,"$",GOLD);numberui(18,40,price[w],GOLD);}
+  if(firearm(w)){ui(10,53,"Cargador",PAPER);numberui(60,53,cap[w],WHITE);}
++ if(skinCount[w])skinBanner(w);
+  shade(4,138,232,18);
+diff --git a/variants.h b/variants.h
+new file mode 100644
+--- /dev/null
++++ b/variants.h
+@@ -0,0 +1,109 @@
++/* Link4 Skin Studio. Every pointer in the serialized pack is an absolute
++   GBA ROM address. Only the chosen index goes in the 32 KiB SRAM save. */
++#define SKFN __attribute__((noinline,minsize))
++typedef struct {
++ char name[16];
++ u16 count[5];
++ u8 flashX,flashY;
++ const u16 *pose[];
++} Variant;
++typedef struct {
++ u8 count,defaultIndex,replace,pad;
++ const Variant *const *items;
++} VariantSet;
++typedef struct {
++ VariantSet slots[30];
++ u32 id;
++ const u16 *idle[60];
++} VariantPack;
++_Static_assert(sizeof(Variant)==28 && sizeof(VariantSet)==8 && sizeof(VariantPack)==484,"Skin pack ABI");
++static const VariantPack *const pack=(const VariantPack*)idledata;
++static const Variant *activeSkin[31];
++static const u16 *idleCache[60];
++static u8 picked[30],skinCount[30],noBase[30];
++static int hasPack;
++/* The flash is a 32x32 additive overlay centred on the first shot pose.
++   (0,0) disables it. Never write beyond the ends of the framebuffer. */
++static inline int hasFlash(const Variant *v){
++ return (unsigned)(v->flashX-16)<=208 && (unsigned)(v->flashY-16)<=128;
++}
++static inline int inWeaponBank(const void *p,u32 length){
++ u32 a=(u32)p;
++ return !(a&3)&&a>=0x08181e90&&a<=0x08cc16d0-length&&
++        (a+length<=0x08c22c80||a>=0x08c22c80+484);
++}
++static SKFN int validSet(const VariantSet *s){
++ int n=s->count;
++ if(n>15||s->replace>1||(!n&&s->replace))return 0;
++ if(n&&!inWeaponBank(s->items,n*4))return 0;
++ for(int i=0;i<n;i++){
++  const Variant*v=s->items[i];
++  if(!inWeaponBank(v,28)||!v->count[0])return 0;
++  unsigned total=0;
++  for(int j=0;j<5;j++)total+=v->count[j];
++  if(!inWeaponBank(v,28+total*4))return 0;
++  for(int j=0;j<total;j++)if(!inWeaponBank(v->pose[j],8))return 0;
++ }
++ return 1;
++}
++static SKFN void chooseSkin(int w,int idx){
++ int n=skinCount[w];
++ if(w==24)butterfly=idx==n+1;
++ activeSkin[w]=(idx&&idx<=n)?pack->slots[w].items[idx-1]:0;
++ picked[w]=idx;
++}
++static SKFN void packOptions(int save){
++ volatile u8*r=(volatile u8*)0x0e000080;
++ if(!save)hasPack=*(const u8*)idledata<=15; /* unpacked base begins with 0xf0 */
++ u32 id=hasPack?pack->id:0;
++ int valid=r[0]==0x53&&r[1]==0x32;
++ if(save){r[0]=0;r[1]=0x32;}
++ for(int i=0;i<4;i++){
++  if(save)r[2+i]=id;
++  else valid&=r[2+i]==(u8)id;
++  id>>=8;
++ }
++ if(save){
++  for(int w=0;w<30;w++){r[6+w]=picked[w];r[36+w]=picked[w]^255;}
++  r[0]=0x53;
++  return;
++ }
++ for(int w=0;w<30;w++){
++  const VariantSet*s=pack->slots+w;
++  int ok=hasPack&&validSet(s);
++  int n=skinCount[w]=ok?s->count:0;
++  int first=noBase[w]=ok?s->replace:0;
++  int chosen=ok?s->defaultIndex:0;
++  if(chosen<first||chosen>n)chosen=first;
++  if(w==24&&!n&&butterfly)chosen=1;
++  int prior=r[6+w];
++  if(valid&&(prior^r[36+w])==255&&prior>=first&&prior<=n+(w==24))chosen=prior;
++  chooseSkin(w,chosen);
++ }
++ for(int i=0;i<60;i++){
++  if(hasPack){
++   const u16 *raw=pack->idle[i];
++   idleCache[i]=inWeaponBank(raw,4)?raw:0;
++  }else idleCache[i]=idledata[i]?(const u16*)((const u8*)idledata+idledata[i]):0;
++ }
++}
++/* The knife also has the built-in Butterfly at index count+1. */
++static SKFN void nextSkin(int w){
++ int n=skinCount[w],idx=picked[w];
++ if(w==24&&idx==0)idx=n+1;
++ else if(w==24&&idx==n+1)idx=n?1:0;
++ else if(idx<n)idx++;
++ else idx=w==24&&noBase[w]?n+1:noBase[w];
++ chooseSkin(w,idx);
++ packOptions(1);
++}
++static SKFN const u16 *skinPose(int w,int act,int elapsed){
++ const Variant*v=activeSkin[w];
++ int duration=act==4?246:clips[w][act].duration;
++ if(act==4&&!v->count[4])act=3;
++ if(!v->count[act])act=0;
++ int n=v->count[act],first=0;
++ for(int i=0;i<act;i++)first+=v->count[i];
++ int j=n==1?0:min(n-1,max(0,elapsed)*n/duration);
++ return v->pose[first+j];
++}
