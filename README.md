@@ -1,192 +1,179 @@
 # CS 1.6 para Game Boy Advance
 
-**[Descargar CS16-GBA.gba · 32 MiB](https://raw.githubusercontent.com/papielguapo/cs16-gba/main/CS16-GBA.gba)** · **[▶ Ver partida · 1:21](https://raw.githubusercontent.com/papielguapo/cs16-gba/main/video/CS16-GBA-Dust2.mp4)** · [Modos](#modos-de-juego) · [Mapas](#mapas) · [Controles](#controles) · [Cable Link](#cable-link) · [Rendimiento](#rendimiento)
+**[Descargar la ROM · 32 MiB](https://raw.githubusercontent.com/papielguapo/cs16-gba/main/CS16-GBA.gba)** · **[Ver el vídeo en YouTube](https://youtu.be/SCmvJp9FAH4)** · [Guía de Link4](Guia-Link4.md)
 
-Adaptación no oficial de Counter-Strike 1.6 para Game Boy Advance. Juega rondas de desactivación de bomba en ocho mapas clásicos, con equipos de uno, dos o tres jugadores por bando. Puedes jugar en solitario con bots o probar el modo local para dos consolas.
+Juega en Dust II con bots, rescata a los cuatro rehenes de Assault o monta un 2 contra 2 con amigos. **Link4** reúne nueve mapas en una ROM para Game Boy Advance. El multijugador por cable admite de dos a cuatro consolas y sigue en pruebas. Hemos comprobado la sincronización en emulación y falta probarla en consolas físicas.
 
 <p align="center">
-  <img src="img/intro.gif" width="46%" alt="Animación de papielguapo · vibe coding :) y pantalla de inicio de CS 1.6">
-  <a href="https://raw.githubusercontent.com/papielguapo/cs16-gba/main/video/CS16-GBA-Dust2.mp4"><img src="img/dust2.png" width="46%" alt="Ver la partida en Dust 2 con la AK-47"></a>
+  <a href="https://youtu.be/SCmvJp9FAH4"><img src="img/link4/portada.png" width="46%" alt="Ver en YouTube la adaptación de Counter-Strike 1.6 a Game Boy Advance"></a>
+  <a href="https://youtu.be/SCmvJp9FAH4?t=94"><img src="img/link4/dust2.png" width="46%" alt="Abrir la demostración del 2 contra 2 en Dust II"></a>
 </p>
 
-**[▶ Ver la demostración en Dust 2](https://raw.githubusercontent.com/papielguapo/cs16-gba/main/video/CS16-GBA-Dust2.mp4)** · MP4 con sonido · 13 MB
+[Primera partida](#primera-partida) · [Controles](#controles) · [Armería](#armería) · [Mapas](#mapas) · [Modos](#modos-de-juego) · [Cable Link](#cable-link) · [Rendimiento](#rendimiento)
 
-| Tiempo | Escena |
-|---|---|
-| 0:00 | Intro, ajustes de mira, selección de equipo y compras |
-| 0:27 | Dos bajas con la AK-47, retroceso a cámara lenta y recarga |
-| 0:38 | Granada HE, flash y humo |
-| 1:03 | Plantado en A y desactivación con kit desde el lado CT |
-
-Vídeo de la versión anterior grabado en mGBA. Para mostrar ambas perspectivas, se prepararon las posiciones de los bots y el acceso a la zona A. **Aviso de destello blanco en 0:50** por la granada flash.
-
-La animación de **papielguapo · vibe coding :)** aparece antes del [menú principal](img/inicio.png). Pulsa cualquier botón para saltarla.
+<!-- SKIN_EDITOR -->
 
 ## Primera partida
 
-1. Abre [la ROM](CS16-GBA.gba) en mGBA. Entra en **Nueva partida** con A.
-2. En la fila **Mapa**, usa izquierda y derecha para elegir el escenario. Select muestra el plano de los objetivos. B vuelve a los ajustes.
-3. Elige el modo, el tamaño de los equipos, la dificultad de los bots, el dinero inicial y los tiempos de ronda y de la C4. Pulsa A para crear la partida.
-4. Escoge equipo. T empieza con AK-47 y Glock 18. CT empieza con M4A1 y USP.
-5. En la tienda, cambia de categoría con izquierda y derecha. Selecciona con arriba y abajo, compra con A y entra con Start.
+1. Abre `CS16-GBA.gba` en mGBA. Pulsa un botón para saltar la [intro de papielguapo](img/intro.gif) y elige **Nueva partida** con **A**.
+2. En **Mapa**, usa **← / →** para cambiar de escenario. **Select** muestra el plano y **B** vuelve a los ajustes. Pulsa **↑** desde **Mapa** para ir directamente a **Modo**.
+3. Para empezar, prueba **Dust II** en **Clásico / 8** con equipos de **3 contra 3**. Pulsa **A** y elige bando. Los terroristas (T) empiezan con AK-47 y Glock 18. Los antiterroristas (CT) llevan M4A1 y USP.
+4. En la tienda, cambia de categoría con **← / →**, elige con **↑ / ↓** y compra con **A**. Pulsa **Start** para entrar en la ronda.
 
-| Nueva partida | Equipo | Tienda |
+| Ajustes | Equipo | Tienda |
 |:---:|:---:|:---:|
-| ![Selección de mapa y ajustes de la ronda](img/partida.png) | ![Elección de equipo](img/equipo.png) | ![Menú de compra CT](img/tienda.png) |
+| ![Selección de mapa y número de jugadores](img/link4/partida.png) | ![Elección de equipo terrorista](img/link4/equipo.png) | ![Precio y disponibilidad de los fusiles](img/link4/tienda.png) |
 
-**Objetivo en clásico.** Si eres T, mantén Select sin moverte en A o B durante 3 segundos para plantar. Si eres CT, mantén Select junto a la bomba durante 10 segundos para desactivarla. Con el kit, tardas 5 segundos. El radar indica la dirección del objetivo.
-
-## Modos de juego
-
-En **Nueva partida**, pulsa ↑ desde «Mapa» para ir a la fila **Modo**. Cambia la opción con ← y →. Las modalidades individuales funcionan en los ocho mapas.
-
-| Modo | Objetivo |
-|---|---|
-| Clásico | Gana 8 o 16 rondas con tu equipo. Planta o desactiva la C4. |
-| Deathmatch | Consigue 20 bajas. Si se agota el tiempo, necesitas más bajas que muertes. Reapareces con protección breve. |
-| Gun Game | Cada baja te da otra arma. Completa los diez niveles, desde la Glock hasta el cuchillo. Al agotarse el tiempo también se compara tu balance de bajas y muertes. |
-| Supervivencia | Elimina cada oleada antes de que se agote el tiempo. Recuperas algo de vida, blindaje y munición entre oleadas. Una muerte termina la partida. |
-| Entrenamiento | Practica con uno, dos o tres blancos que reaparecen. El resumen muestra las bajas y el porcentaje de aciertos. Las bajas de práctica no desbloquean acabados. |
-| Cable Link | Dos consolas con la misma versión. Partida clásica a 8 victorias con bots opcionales. |
-
-| Entrenamiento | Gun Game | Supervivencia |
-|:---:|:---:|:---:|
-| ![Blancos en A](img/practica.png) | ![Ascenso a la USP](img/nivel.png) | ![Primera oleada](img/oleada.png) |
-
-## Perfil y equipo
-
-Pulsa **R en el menú principal** para ajustar por separado la sensibilidad horizontal y vertical, la ayuda de puntería individual y el acabado. A guarda y B cancela.
-
-El perfil guarda bajas, muertes, mejor racha, récord de bajas por mapa y medallas por tiro a la cabeza, plantado, desactivación y racha de tres. Los rangos avanzan a las 3, 12, 30 y 75 bajas. A las 3, 12 y 30 se desbloquean los acabados Ámbar, Glaciar y Rubí. Conserva el archivo de guardado de 32 KiB junto a la ROM. Al actualizar, inicia la ROM desde el arranque y evita cargar estados de otra versión.
-
-| Perfil | Órdenes | Marcador |
-|:---:|:---:|:---:|
-| ![Rango y medallas](img/perfil.png) | ![Orden de seguir](img/ordenes.png) | ![Marcador por jugador](img/marcador.png) |
-
-## Mapas
-
-Todas las capturas proceden de la ROM en mGBA.
-
-| Dust 2 · `de_dust2` | Inferno · `de_inferno` |
-|:---:|:---:|
-| ![Dust 2](img/dust2.png) | ![Inferno](img/inferno.png) |
-| **Aztec · `de_aztec`** | **Nuke · `de_nuke`** |
-| ![Aztec](img/aztec.png) | ![Nuke](img/nuke.png) |
-| **Train · `de_train`** | **Dust · `de_dust`** |
-| ![Train](img/train.png) | ![Dust](img/dust.png) |
-| **Cobblestone · `de_cbble`** | **Vertigo · `de_vertigo`** |
-| ![Cobblestone](img/cbble.png) | ![Vertigo](img/vertigo.png) |
+**Si actualizas el juego**, guarda una copia de tu archivo de batería `.sav`. Para recuperar el perfil, la copia debe tener el mismo nombre que la ROM, por ejemplo `CS16-GBA.sav`. Arranca desde el inicio. Evita cargar estados rápidos de otras versiones.
 
 ## Controles
 
 | Botón en partida | Acción |
 |---|---|
-| ↑ / ↓ | Avanzar o retroceder |
-| ← / → | Girar |
-| A | Saltar |
-| Mantener B | Agacharse y caminar más despacio |
-| R | Disparar o usar el arma |
-| Mantener R y soltar | Preparar y lanzar una granada |
-| L + ↑ / ↓ | Apuntar hacia arriba o hacia abajo |
-| L + ← / → | Desplazarse de lado |
-| Mantener L sin cruceta | Asistencia vertical si está habilitada |
-| L + R simultáneos sin cruceta | Poner o quitar el silenciador de M4A1 o USP |
-| Toque en L | Centrar la vista o activar y quitar el zoom de un rifle con óptica |
-| L + Select | Volver al arma anterior fuera de Gun Game |
-| Toque en Select | Cambiar de arma |
-| Mantener Select | Recargar o interactuar con la C4 en el objetivo |
-| Start | Pausar y ver el plano |
+| ↑ / ↓ y ← / → | Avanzar o retroceder y girar |
+| Mantener L + ↑ / ↓ | Subir o bajar la mira |
+| Mantener L + ← / → | Desplazarse de lado |
+| Toque en L | Centrar la vista o cambiar el aumento del visor |
+| Mantener L sin dirección | Usar la [ayuda de mira](#ayuda-de-mira) si está activa |
+| A / mantener B | Saltar / agacharse. Se pueden combinar |
+| R | Disparar. Con una granada, mantener para preparar y soltar para lanzar |
+| L y R a la vez sin dirección | Poner o quitar el silenciador de M4A1 y USP. Con Glock 18 y FAMAS, alternar la ráfaga de tres |
+| Toque en Select / L + Select | Cambiar de arma / volver a la anterior |
+| Mantener Select | Recargar o interactuar con la C4 o los rehenes |
+| Start | Pausar, consultar el plano o reanudar. En pausa, L muestra el marcador |
+| R / L al observar | Cambiar de compañero / alternar entre primera persona y cámara de seguimiento |
 
-En la pausa individual, **L** abre el marcador y **← / →** alternan entre órdenes de seguir, cubrir la posición, atacar A o B y actuar libremente. Si mueres en clásico y quedan aliados, **R** cambia de compañero en la cámara de espectador. En pausa, A abre la configuración de la mira y Select alterna entre A y B antes de plantar. Start reanuda la partida. B sale al menú.
+### Recoger un arma
 
-| Armería | Opciones de mira |
-|:---:|:---:|
-| ![Vista de la AK-47 en la armería](img/armeria.png) | ![Ajustes de forma, color y tamaño de la mira](img/mira.png) |
+Cuando veas **SEL > AK-47**, suelta el gatillo, espera a que acabe la animación y pulsa **Select + →**. Recoges el arma con las balas del cargador y las de reserva. Si llevabas otra en esa ranura, se queda en el suelo. Funciona también en Link. [Mira cómo J4 cambia su M4A1 por una AK-47 en el vídeo](https://youtu.be/SCmvJp9FAH4?t=103).
 
-La armería permite probar las animaciones de las 24 armas de fuego, el cuchillo, el escudo con USP, las granadas y la C4. La tienda respeta las restricciones de cada equipo. Puedes llevar una granada HE, dos flash y una de humo. Las granadas rebotan, la HE causa daño por proximidad, la flash deslumbra y el humo tapa la visión de jugadores y bots.
+En **Perfil → Recoger armas**, elige **Manual** para decidir cada vez, **Hueco** para llenar ranuras vacías o **Mejor** para aceptar también armas de mayor precio. Gun Game y el campo de tiro mantienen su equipamiento propio.
 
-## Ayuda de mira
+### Atajos con Select
 
-1. En el menú principal pulsa **R** para entrar en **Perfil y ajustes**.
-2. Pulsa **↓ dos veces**. En **Ayuda de mira L**, elige **Sí** con → y guarda con **A**.
-3. En partida, alinea la mira horizontalmente con un enemigo y mantén **L** sin tocar la cruceta unos **0,3 segundos**. Cuando aparezca **FIJADO**, la mira ajustará la altura hacia el torso. Mantén L y pulsa **R** para disparar.
+Pulsa primero **Select**. Sin soltarlo, toca el segundo botón entre 0,1 y 0,25 segundos después. La recogida con **→** también admite la pulsación simultánea cuando aparece el aviso.
 
-La ayuda empieza desactivada y solo funciona en solitario. **AYUDA** indica que busca un enemigo visible. El humo bloquea la detección. Para corregir la altura a mano usa **L + ↑ / ↓**. Suelta L y vuelve a mantenerlo para recuperar la asistencia.
+| Segundo botón | Acción |
+|---|---|
+| R | Sacar el cuchillo o volver al arma |
+| A | Soltar el arma principal o la pistola en reposo, solo en partida local |
+| B | Dejar la C4 para que otro terrorista la recoja al acercarse |
+| → / ← | Recoger el arma indicada / examinar el arma actual |
+| ↑ / ↓ | Alternar el paso silencioso / girar 180° |
 
-| Activación | Antes de mantener L | Con asistencia vertical |
-|---|---|---|
-| ![Ayuda de mira activada](img/ayuda.png) | ![Mira por encima del objetivo](img/antes.png) | ![Mira ajustada al torso](img/asistida.png) |
+### Ayuda de mira
 
-## Silenciadores
+Pulsa **R** en el menú principal. En **Ayuda de mira L**, elige **Suave**, **Media** o **Alta** y guarda con **A**. Alinea la mira horizontalmente con el enemigo y mantén **L** sin tocar la cruceta unos 0,3 segundos. Cuando aparezca **FIJADO**, la mira ajustará la altura. Mantén L y pulsa R para disparar. El humo bloquea la detección. La asistencia está desactivada en Link.
 
-Con la **M4A1** o la **USP** equipada, pulsa **L y R a la vez** sin tocar la cruceta. Espera a que termine la animación. Repite el gesto para quitar el silenciador. Cada arma conserva su ajuste al cambiar de arma. El silenciador reduce el ruido y elimina el fogonazo.
+En partida local, pulsa **Start** y luego **A** para cambiar forma, color, tamaño, grosor, separación y contorno de la mira. En la pausa, **← / →** cambia las órdenes a los bots. Puedes pedirles que te sigan, cubran una posición o vayan al objetivo.
 
-Si ya estás usando la asistencia, suelta L antes de pulsar ambos botones juntos. Con L mantenido y la ayuda activa, R dispara.
+| Mira | Perfil | Órdenes |
+|:---:|:---:|:---:|
+| ![Mira circular blanca](img/link4/mira.png) | ![Ajustes de sensibilidad, asistencia y recogida](img/link4/perfil.png) | ![Plano de Dust II con la orden Seguidme](img/link4/ordenes.png) |
 
-![M4A1 y USP sin silenciador, con silenciador, en disparo y en recarga](img/silenciadores.png)
+## Armería
 
-Arriba se ve la M4A1 y abajo la USP. De izquierda a derecha se muestran el arma sin silenciador, con silenciador, al disparar y al recargar.
+Prueba las 24 armas de fuego, el cuchillo, las tres granadas, la C4 y el escudo con USP. En **Armería**, usa **↑ / ↓** para cambiar de categoría y **← / →** para elegir arma. **R** prueba el ataque y **L** reproduce la recarga o el equipamiento. Sobre el cuchillo, **Select** alterna entre **Clásico** y **Butterfly Vanilla**.
 
-## Visor y combate
+| Clásico | Butterfly Vanilla | Inspección |
+|:---:|:---:|:---:|
+| ![Cuchillo clásico](img/link4/clasico.png) | ![Selección de Butterfly en la armería](img/link4/vanilla.png) | ![Butterfly durante la inspección](img/link4/butterfly.png) |
 
-**AWP y Scout.** Un toque en L activa el zoom 2× con la cruceta negra del visor. Otro toque recupera la mira personalizada. Mantén L y pulsa ↑ o ↓ para apuntar en vertical. Para probarlos, elige $16 000 de dinero inicial y compra el fusil en la tienda.
+Pulsa **R** en el menú principal para cambiar de acabado. Ámbar, Glaciar y Rubí se desbloquean a las 3, 12 y 30 bajas. Pulsa **R** de nuevo para consultar el historial de armas y los retos.
 
-| Scout | AWP |
-|:---:|:---:|
-| ![Cruceta del Scout](img/scout.png) | ![Cruceta del AWP](img/awp.png) |
+### Visores y silenciadores
 
-Las ráfagas desplazan el punto de impacto según el arma. Suelta el gatillo para recuperar precisión. Agacharte reduce el retroceso y la dispersión. Correr o saltar aumenta la dispersión. Los impactos en la cabeza duplican el daño y los de las piernas lo reducen. Se muestran casquillos, marcas temporales en las paredes, avisos de baja y la dirección de los disparos recibidos. Las marcas desaparecen al mover la cámara.
+- **AUG y SG 552** alternan entre vista normal y 2× con un toque en **L**. El arma permanece visible.
+- **AWP, Scout, G3SG1 y SG 550** pasan de vista normal a 2×, luego a 4× y después vuelven a la vista normal. La retícula negra del visor sustituye a la mira personalizada.
+- **M4A1 y USP** conservan por separado el ajuste del silenciador. Para cambiarlo, suelta primero L si estás usando la asistencia y pulsa **L + R** a la vez, sin tocar la cruceta.
 
-Los bots reaccionan al ruido cercano de pasos y disparos, intentan flanquear y buscar cobertura y cambian de destino al activarse la C4. En solitario, los rivales también lanzan granadas. Los pasos usan cuatro sonidos según el material cercano al suelo. El comportamiento de los bots y la detección de superficies son aproximados.
+| AUG a 2× | AWP a 4× | M4A1 con silenciador |
+|:---:|:---:|:---:|
+| ![AUG con el arma visible](img/link4/aug.png) | ![Cruceta negra del AWP](img/link4/awp.png) | ![M4A1 silenciada](img/link4/m4.png) |
+
+Las granadas rebotan. La HE daña a quienes estén cerca, la flash deslumbra y [el humo](img/link4/smoke.png) bloquea la visión de jugadores y bots. Puedes llevar una HE, dos flash y una de humo.
+
+## Mapas
+
+| Dust II · `de_dust2` | Inferno · `de_inferno` | Aztec · `de_aztec` |
+|:---:|:---:|:---:|
+| ![Dust II](img/link4/dust2.png) | ![Inferno](img/link4/inferno.png) | ![Aztec](img/link4/aztec.png) |
+| **Nuke · `de_nuke`** | **Train · `de_train`** | **Dust · `de_dust`** |
+| ![Nuke](img/link4/nuke.png) | ![Train](img/link4/train.png) | ![Dust](img/link4/dust.png) |
+| **Italy · `cs_italy`** | **Vertigo · `de_vertigo`** | **Assault · `cs_assault`** |
+| ![Una gallina en Italy](img/link4/italy.png) | ![Vertigo](img/link4/vertigo.png) | ![Almacén de Assault](img/link4/assault.png) |
+
+**Bomba.** En los siete mapas `de_`, si llevas la C4, quédate quieto en A o B y mantén **Select** durante 3 segundos. Como CT, mantén **Select** junto a la bomba durante 10 segundos para desactivarla. Con kit bastan 5 segundos.
+
+**Rescate.** En Italy y Assault, los CT mantienen **Select** cerca de los [cuatro rehenes](img/link4/rescate.png) y cubren su salida hasta la zona de rescate. El plano indica los rehenes con **H** y la zona de rescate con **R**. En Cable Link, estos dos mapas se juegan por eliminación.
+
+## Modos de juego
+
+| Modo local | Objetivo |
+|---|---|
+| Clásico | Ganar 8 o 16 rondas con tu equipo |
+| Deathmatch | Llegar a 20 bajas o acabar con más bajas que muertes |
+| Gun Game | Conseguir una baja con cada una de las diez armas, de la Glock al cuchillo |
+| Supervivencia | Resistir oleadas con reabastecimiento y un líder reforzado cada tres oleadas |
+| Precisión | Acertar al menos 15 de 20 disparos en 60 segundos |
+| Velocidad | Lograr 10 bajas con armas de fuego en 30 segundos |
+| Competitivo | Ganar 9 rondas. Se cambia de bando tras la octava y un empate a 8 se resuelve en la ronda 17 |
+| Torneo | Ganar dos rondas por mapa en cuartos, semifinal y final contra Halcón, Cobra y Titán |
+| Entrenamiento | Practicar con blancos sin afectar al historial de armas |
 
 ## Cable Link
 
-**Modo experimental para dos jugadores.** Usa dos GBA, un cable Link para GBA y la misma versión de la ROM en ambas consolas.
+**Para un 2 contra 2 sin bots** hacen falta cuatro GBA, una copia de la misma versión en cada consola y tres cables Game Link de GBA con el sistema oficial. Conecta los cables con las consolas apagadas. La [guía de Link4](Guia-Link4.md) enlaza al esquema de conexión y las combinaciones con bots.
 
-1. Conecta el cable y elige **Cable Link / 2P** en ambos menús.
-2. J1 juega como T, elige el mapa y los ajustes y pulsa A para conectar. J2 juega como CT y espera la configuración de J1.
-3. Para un duelo, elige **1 contra 1**. En **2 contra 2** y **3 contra 3**, los bots completan los equipos.
-4. Cada jugador compra su equipo y pulsa Start. La ronda comienza cuando ambos están listos.
+1. Abrid **Cable Link / 2P** en cada consola. Aunque la entrada del menú dice «2P», la sala admite **2, 3 o 4 jugadores**.
+2. Elegid el mismo número de consolas con **← / →**, indicad la preferencia de equipo con **↑ / ↓** y pulsad **A**.
+3. J1 elige mapa, tamaño de equipo, dinero y duración de ronda. En **2 contra 2** con cuatro personas en **Auto**, J1 y J3 serán T, J2 y J4 serán CT.
+4. Revisad los equipos y pulsad **A**. Cada jugador compra y pulsa **Start**. La ronda arranca cuando todos estén listos.
 
-Start pausa la partida para los dos. En la pausa, Start reanuda y B sale. Si la conexión falla, vuelve al menú en las dos consolas y comprueba el cable y la versión de la ROM.
+**Start** pausa a todos. En pausa, **B** termina la sesión para todos. Si se corta el enlace, volved al menú y cread la sala de nuevo.
+
+![Sala de cuatro, reparto de equipos, baja, recogida de una AK-47 y marcador en mGBA](Link4-GBA.png)
+
+## Vídeo
+
+**[I Put Counter-Strike 1.6 on Game Boy Advance](https://youtu.be/SCmvJp9FAH4)** · Narración y subtítulos en inglés. Los menús del juego están en español.
+
+| Tiempo | Escena |
+|---|---|
+| [0:00](https://youtu.be/SCmvJp9FAH4?t=0) | La ROM de 32 MiB y la intro |
+| [0:12](https://youtu.be/SCmvJp9FAH4?t=12) | Personalización de la mira, puntería y movimiento |
+| [0:22](https://youtu.be/SCmvJp9FAH4?t=22) | Compra, órdenes a los bots y reto de 20 disparos |
+| [0:34](https://youtu.be/SCmvJp9FAH4?t=34) | Butterfly, retroceso de la AK y silenciador de la M4A1 |
+| [0:52](https://youtu.be/SCmvJp9FAH4?t=52) | Zoom del AWP, HE, flash y humo. **Destello blanco cerca de 1:04** |
+| [1:12](https://youtu.be/SCmvJp9FAH4?t=72) | Los nueve mapas, las gallinas de Italy y el rescate en Assault |
+| [1:34](https://youtu.be/SCmvJp9FAH4?t=94) | Cuatro jugadores, 2 contra 2 y recogida de armas |
+| [1:50](https://youtu.be/SCmvJp9FAH4?t=110) | Plantado y desactivación en B |
+
+Vídeo y capturas de mGBA. Algunas escenas usan posiciones e inventarios preparados para la demostración. En el 2 contra 2 se simula el enlace entre cuatro instancias del emulador. La voz en inglés y la música original se generaron con Sound.
+
+[Vídeo anterior en Dust II · MP4 con sonido](https://raw.githubusercontent.com/papielguapo/cs16-gba/main/video/CS16-GBA-Dust2.mp4) · Versión anterior de la ROM. Contiene un destello blanco en 0:50.
 
 ## Rendimiento
 
-La media de movimiento pasó de **15,18 a 15,43 FPS** y la de combate de **16,10 a 16,43 FPS** en mGBA. La ROM todavía no alcanza los 30 FPS en movimiento. El rendimiento varía según la zona, el ángulo y la actividad de la partida.
+| Prueba en mGBA | Media de los nueve mapas |
+|---|---:|
+| Movimiento en solitario | 15,58 FPS |
+| Combate en solitario | 15,85 FPS |
+| Giro con cuatro jugadores simulados | 13,38 FPS |
 
-| Mapa | Movimiento anterior | Movimiento actual | Caminar | Girar | Combate |
-|---|---:|---:|---:|---:|---:|
-| Dust 2 | 13,65 | 13,94 | 13,27 | 14,43 | 15,43 |
-| Inferno | 14,22 | 14,22 | 15,26 | 13,44 | 14,93 |
-| Aztec | 14,22 | 14,51 | 15,26 | 13,94 | 15,48 |
-| Nuke | 18,49 | 19,06 | 13,94 | 22,90 | 19,61 |
-| Train | 14,79 | 14,79 | 12,61 | 16,43 | 17,77 |
-| Dust | 15,36 | 15,36 | 12,61 | 17,42 | 16,08 |
-| Cobblestone | 13,37 | 13,65 | 11,95 | 14,93 | 15,63 |
-| Vertigo | 17,35 | 17,92 | 15,26 | 19,91 | 16,52 |
-| **Media** | **15,18** | **15,43** | **13,77** | **16,67** | **16,43** |
+**El objetivo de 30 FPS sostenidos sigue pendiente.** El contador puede subir con la cámara quieta. La [guía de rendimiento por mapa](Guia-Link4.md#rendimiento-en-los-nueve-mapas) explica los recorridos y las mediciones.
 
-**Método.** Se comparó la ROM de [la versión anterior](https://github.com/papielguapo/cs16-gba/commit/34e4320097592cc07253c7e05819759b94df3cb3) con esta versión en mGBA 0.11-199-0756cfb. Cada mapa se probó durante 90 refrescos caminando y 120 girando. Las tres últimas columnas corresponden a la ROM actual. Las medias ponderan el tiempo. El contador verde mide fotogramas presentados. El ensayo toma el menor recuento entre fotogramas presentados, cambios de imagen y cambios de cámara.
-
-**Combate.** Se midieron por separado 16 secuencias de 600 refrescos con bots, una por equipo y mapa, combinando desplazamientos, giros, disparos, saltos, agachadas y recarga.
-
-**Calidad.** Se mantiene la escena 3D de 120 × 80 ampliada a 240 × 160 con armas e interfaz a resolución completa. En 224 vistas controladas coincidieron la imagen y la profundidad con la ROM anterior. Se comprobó el zoom de ambos rifles en los ocho mapas. Las pruebas no incluyen una GBA física.
-
-## Pruebas y límites
-
-- En mGBA se comprobaron las dos salidas y las acciones de plantar y desactivar en A y B de los ocho mapas. También se probaron las compras, el uso de las armas y la recarga.
-- Para probar Link se usaron dos instancias de mGBA con un transporte de datos simulado. Se comprobaron movimiento, compras, daño, C4 y pausa. Falta verificar la sincronización con dos consolas físicas y un cable real.
-- La geometría parte de los mapas originales. Las puertas quedan abiertas, los bots siguen rutas adaptadas y hay diferencias en las colisiones, las escaleras, las animaciones y las mecánicas de las armas. El multijugador es local y experimental.
+En 630 vistas de referencia se conservaron el color y la profundidad del escenario respecto a Competitivo. En una comparación de la interfaz de Train cambiaron un punto del radar y un aviso de radio. Las 16 pruebas del enlace simulado dieron 38.094 comparaciones de posiciones sin discrepancias. La simulación omite el tiempo que un cable físico tarda en transmitir los datos.
 
 <details>
-<summary>Verificar la descarga</summary>
+<summary>Verificar la descarga original</summary>
 
-Archivo `CS16-GBA.gba` de 33 554 432 bytes. Huella SHA-256
+Archivo `CS16-GBA.gba` de 33 554 432 bytes. La huella SHA-256 corresponde a la ROM sin personalizar.
 
 ```text
-4bbb9123aa4da04cfe6917c2837d036de94277d6720183d5bb227a09f746f5fd
+dc20d61934476b99237678f3330c5e3f8fded4e7dac221bb1a139d6d6b1ebb37
 ```
 
 </details>
 
-Proyecto de aficionados sin afiliación oficial con Valve ni Nintendo. Counter-Strike, sus mapas, modelos, texturas y sonidos pertenecen a sus respectivos titulares.
+Proyecto de aficionados de papielguapo sin afiliación oficial con Valve ni Nintendo. Counter-Strike, sus mapas, modelos, texturas y sonidos pertenecen a sus respectivos titulares.
