@@ -11,6 +11,14 @@ Juega en Dust II con bots, rescata a los cuatro rehenes de Assault o monta un 2 
 
 [Primera partida](#primera-partida) · [Controles](#controles) · [Armería](#armería) · [Mapas](#mapas) · [Modos](#modos-de-juego) · [Cable Link](#cable-link) · [Rendimiento](#rendimiento)
 
+## CS Arcos P5 y Skin Studio
+
+**[Descargar ambos programas para Windows x64](https://github.com/papielguapo/cs16-gba/releases/download/arcos-p5-v1.0.0/Arcos-P5-Skin-Studio-win64.zip)** · [Descargas individuales y guía](https://github.com/papielguapo/cs16-gba/releases/tag/arcos-p5-v1.0.0)
+
+Abre `Arcos-P5.exe` para crear una copia de Link4 con **cs_arcos** en lugar de Assault. Elige rehenes clásicos o cuatro personajes adultos personalizados en ropa interior. Sube hasta la quinta planta y mantén Select junto a cada grupo para iniciar el rescate. Para Link, todos debéis usar la misma copia. Se probó con dos y cuatro instancias emuladas.
+
+El ZIP incluye dos herramientas independientes. Usa la ROM base con cada programa. Skin Studio y Arcos P5 no admiten aplicar un parche sobre el otro.
+
 ## Skin Studio para Windows
 
 **[Descargar el editor .exe](https://github.com/papielguapo/cs16-gba/releases/download/skin-studio-v1.0.0/CS16-Skin-Studio.exe)** · [Pack con la ROM y el editor](https://github.com/papielguapo/cs16-gba/releases/download/skin-studio-v1.0.0/CS16-Skin-Studio-win64.zip) · [Guía y código del editor](skin-studio/)
