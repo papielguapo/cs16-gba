@@ -1,119 +1,99 @@
-# CS 1.6 para Game Boy Advance
+# CS 1.6 for Game Boy Advance
 
-**[Descargar la ROM · 32 MiB](https://raw.githubusercontent.com/papielguapo/cs16-gba/main/CS16-GBA.gba)** · **[Ver el vídeo en YouTube](https://youtu.be/SCmvJp9FAH4)** · [Guía de Link4](Guia-Link4.md)
+**[Download the English / Spanish ROM · 32 MiB](https://raw.githubusercontent.com/papielguapo/cs16-gba/main/CS16-GBA-EN-ES.gba)** · [Leer en español](README.es.md) · [Watch on YouTube](https://youtu.be/SCmvJp9FAH4)
 
-Juega en Dust II con bots, rescata a los cuatro rehenes de Assault o monta un 2 contra 2 con amigos. **Link4** reúne nueve mapas en una ROM para Game Boy Advance. El multijugador por cable admite de dos a cuatro consolas y sigue en pruebas. Hemos comprobado la sincronización en emulación y falta probarla en consolas físicas.
+**Press L on the main menu to switch between English and Spanish.** The game starts in Spanish and saves your choice. The language setting covers menus, controls, match messages and the HUD. Voice clips and embedded artwork are unchanged.
+
+Play Dust II against bots, rescue four hostages on Assault or set up a 2v2 match with friends. Link4 includes nine maps and supports two to four systems. Link play has been tested in emulation and still needs verification on physical hardware.
 
 <p align="center">
-  <a href="https://youtu.be/SCmvJp9FAH4"><img src="img/link4/portada.png" width="46%" alt="Ver en YouTube la adaptación de Counter-Strike 1.6 a Game Boy Advance"></a>
-  <a href="https://youtu.be/SCmvJp9FAH4?t=94"><img src="img/link4/dust2.png" width="46%" alt="Abrir la demostración del 2 contra 2 en Dust II"></a>
+  <a href="https://youtu.be/SCmvJp9FAH4"><img src="img/link4/portada.png" width="46%" alt="Watch the Game Boy Advance gameplay video"></a>
+  <a href="https://youtu.be/SCmvJp9FAH4?t=94"><img src="img/link4/dust2.png" width="46%" alt="Watch a 2v2 round on Dust II"></a>
 </p>
 
-[Primera partida](#primera-partida) · [Controles](#controles) · [Armería](#armería) · [Mapas](#mapas) · [Modos](#modos-de-juego) · [Cable Link](#cable-link) · [Rendimiento](#rendimiento)
+[Quick start](#quick-start) · [Controls](#controls) · [Armory](#armory) · [Maps](#maps) · [Game modes](#game-modes) · [Cable Link](#cable-link) · [Tools](#windows-tools) · [Performance](#performance)
 
-## CS Arcos P5 y Skin Studio
+## Quick start
 
-**[Descargar ambos programas para Windows x64](https://github.com/papielguapo/cs16-gba/releases/download/arcos-p5-v1.0.0/Arcos-P5-Skin-Studio-win64.zip)** · [Descargas individuales y guía](https://github.com/papielguapo/cs16-gba/releases/tag/arcos-p5-v1.0.0)
+1. Open `CS16-GBA-EN-ES.gba` in mGBA. Press a button to skip the [intro](img/intro.gif). Press **L** for English, then **A** on **New game**.
+2. On **Map**, press **← / →** to change maps. Press **Select** for the overview and **B** to return. Press **↑** from Map to jump to **Mode**.
+3. Try **Dust II**, **Classic / 8** and **3 vs 3**. Press **A** and choose a side. Terrorists (T) start with an AK-47 and Glock 18. Counter-Terrorists (CT) start with an M4A1 and USP.
+4. In the shop, switch categories with **← / →**, select an item with **↑ / ↓** and press **A** to buy. Press **Start** to join the round.
 
-Abre `Arcos-P5.exe` para crear una copia de Link4 con **cs_arcos** en lugar de Assault. Elige rehenes clásicos o cuatro personajes adultos personalizados en ropa interior. Sube hasta la quinta planta y mantén Select junto a cada grupo para iniciar el rescate. Para Link, todos debéis usar la misma copia. Se probó con dos y cuatro instancias emuladas.
-
-El ZIP incluye dos herramientas independientes. Usa la ROM base con cada programa. Skin Studio y Arcos P5 no admiten aplicar un parche sobre el otro.
-
-## Skin Studio para Windows
-
-**[Descargar el editor .exe](https://github.com/papielguapo/cs16-gba/releases/download/skin-studio-v1.0.0/CS16-Skin-Studio.exe)** · [Pack con la ROM y el editor](https://github.com/papielguapo/cs16-gba/releases/download/skin-studio-v1.0.0/CS16-Skin-Studio-win64.zip) · [Guía y código del editor](skin-studio/)
-
-Abre la ROM original de Link4. Arrastra un `v_*.mdl` de CS 1.6 o un ZIP y elige su destino. Puedes añadir varias skins a una misma arma. Pulsa **Calcular** para comprobar si caben y **Compilar ROM** para crear una copia. En esa copia entra en **Armería**, elige el arma y pulsa **Select** para ir cambiando de skin. El juego recuerda tu elección.
-
-<a href="skin-studio/"><img src="img/link4/studio.png" width="840" alt="Vista previa del Butterfly en Skin Studio, con controles de posición y secuencia"></a>
-
-| Cuchillo clásico | Butterfly Vanilla | Butterfly Fade importado |
+| Main menu | Match setup | Shop |
 |:---:|:---:|:---:|
-| ![Clásico](img/link4/skin-classic.png) | ![Vanilla](img/link4/skin-vanilla.png) | ![Fade](img/link4/skin-fade.png) |
+| ![English menu](img/link4/en-menu.png) | ![Setup](img/link4/en-setup.png) | ![Shop](img/link4/en-buy.png) |
 
-El límite es de 15 variantes importadas por arma, según el espacio disponible. Los personajes se eligen en Windows, uno por bando. **Ampliar espacio** es opcional y reduce las poses distintas de recarga y desenfunde de las armas de serie. Las capturas muestran una prueba con los modelos de alton1k y crazyPigeon. Las descargas públicas no incluyen sus paquetes de skins.
+Back up your battery save before upgrading. To keep your profile, copy the old `.sav` file to `CS16-GBA-EN-ES.sav` next to the new ROM. Start from a fresh boot. Avoid loading save states from other versions.
 
-## Primera partida
+## Controls
 
-1. Abre `CS16-GBA.gba` en mGBA. Pulsa un botón para saltar la [intro de papielguapo](img/intro.gif) y elige **Nueva partida** con **A**.
-2. En **Mapa**, usa **← / →** para cambiar de escenario. **Select** muestra el plano y **B** vuelve a los ajustes. Pulsa **↑** desde **Mapa** para ir directamente a **Modo**.
-3. Para empezar, prueba **Dust II** en **Clásico / 8** con equipos de **3 contra 3**. Pulsa **A** y elige bando. Los terroristas (T) empiezan con AK-47 y Glock 18. Los antiterroristas (CT) llevan M4A1 y USP.
-4. En la tienda, cambia de categoría con **← / →**, elige con **↑ / ↓** y compra con **A**. Pulsa **Start** para entrar en la ronda.
-
-| Ajustes | Equipo | Tienda |
-|:---:|:---:|:---:|
-| ![Selección de mapa y número de jugadores](img/link4/partida.png) | ![Elección de equipo terrorista](img/link4/equipo.png) | ![Precio y disponibilidad de los fusiles](img/link4/tienda.png) |
-
-**Si actualizas el juego**, guarda una copia de tu archivo de batería `.sav`. Para recuperar el perfil, la copia debe tener el mismo nombre que la ROM, por ejemplo `CS16-GBA.sav`. Arranca desde el inicio. Evita cargar estados rápidos de otras versiones.
-
-## Controles
-
-| Botón en partida | Acción |
+| In a match | Action |
 |---|---|
-| ↑ / ↓ y ← / → | Avanzar o retroceder y girar |
-| Mantener L + ↑ / ↓ | Subir o bajar la mira |
-| Mantener L + ← / → | Desplazarse de lado |
-| Toque en L | Centrar la vista o cambiar el aumento del visor |
-| Mantener L sin dirección | Usar la [ayuda de mira](#ayuda-de-mira) si está activa |
-| A / mantener B | Saltar / agacharse. Se pueden combinar |
-| R | Disparar. Con una granada, mantener para preparar y soltar para lanzar |
-| L y R a la vez sin dirección | Poner o quitar el silenciador de M4A1 y USP. Con Glock 18 y FAMAS, alternar la ráfaga de tres |
-| Toque en Select / L + Select | Cambiar de arma / volver a la anterior |
-| Mantener Select | Recargar o interactuar con la C4 o los rehenes |
-| Start | Pausar, consultar el plano o reanudar. En pausa, L muestra el marcador |
-| R / L al observar | Cambiar de compañero / alternar entre primera persona y cámara de seguimiento |
+| ↑ / ↓ and ← / → | Move forward or backward and turn |
+| Hold L + ↑ / ↓ | Aim up or down |
+| Hold L + ← / → | Strafe |
+| Tap L | Center the view or cycle zoom levels |
+| Hold L without a direction | Use [aim assist](#aim-assist) if enabled |
+| A / hold B | Jump / crouch. Combine for a crouch jump |
+| R | Fire. Hold to prime a grenade and release to throw |
+| L + R together without a direction | Toggle the M4A1 or USP suppressor, or toggle three-round burst on the Glock 18 or FAMAS |
+| Tap Select / L + Select | Cycle weapons / switch to the previous weapon |
+| Hold Select | Reload, use C4 or rescue hostages |
+| Start | Pause, check the map or resume. Press L while paused for scores |
+| R / L while spectating | Switch teammates / toggle first-person and chase cameras |
 
-### Recoger un arma
+### Picking up weapons
 
-Cuando veas **SEL > AK-47**, suelta el gatillo, espera a que acabe la animación y pulsa **Select + →**. Recoges el arma con las balas del cargador y las de reserva. Si llevabas otra en esa ranura, se queda en el suelo. Funciona también en Link. [Mira cómo J4 cambia su M4A1 por una AK-47 en el vídeo](https://youtu.be/SCmvJp9FAH4?t=103).
+When **SEL > AK-47** appears, release the trigger, wait for the current animation to finish and press **Select + →**. You get the loaded magazine and reserve ammo. Your previous weapon in that slot drops to the ground. This also works in Link play. [Watch P4 swap an M4A1 for an AK-47](https://youtu.be/SCmvJp9FAH4?t=103).
 
-En **Perfil → Recoger armas**, elige **Manual** para decidir cada vez, **Hueco** para llenar ranuras vacías o **Mejor** para aceptar también armas de mayor precio. Gun Game y el campo de tiro mantienen su equipamiento propio.
+Under **Profile → Weapon pickup**, choose **Manual** to decide each time, **Empty** to fill empty slots or **Better** to also accept higher-priced weapons. Gun Game and the shooting range use their own loadouts.
 
-### Atajos con Select
+### Select shortcuts
 
-Pulsa primero **Select**. Sin soltarlo, toca el segundo botón entre 0,1 y 0,25 segundos después. La recogida con **→** también admite la pulsación simultánea cuando aparece el aviso.
+Hold **Select**, then tap the second button 0.1 to 0.25 seconds later. For pickup, you can press both buttons together when prompted.
 
-| Segundo botón | Acción |
+| Second button | Action |
 |---|---|
-| R | Sacar el cuchillo o volver al arma |
-| A | Soltar el arma principal o la pistola en reposo, solo en partida local |
-| B | Dejar la C4 para que otro terrorista la recoja al acercarse |
-| → / ← | Recoger el arma indicada / examinar el arma actual |
-| ↑ / ↓ | Alternar el paso silencioso / girar 180° |
+| R | Draw the knife or switch back |
+| A | Drop your primary weapon or pistol while idle in local play |
+| B | Drop C4 for another T to pick up |
+| → / ← | Pick up the indicated weapon / inspect your weapon |
+| ↑ / ↓ | Toggle quiet walking / turn 180° |
 
-### Ayuda de mira
+### Aim assist
 
-Pulsa **R** en el menú principal. En **Ayuda de mira L**, elige **Suave**, **Media** o **Alta** y guarda con **A**. Alinea la mira horizontalmente con el enemigo y mantén **L** sin tocar la cruceta unos 0,3 segundos. Cuando aparezca **FIJADO**, la mira ajustará la altura. Mantén L y pulsa R para disparar. El humo bloquea la detección. La asistencia está desactivada en Link.
+Press **R** on the main menu. Set **Aim assist L** to **Low**, **Medium** or **High** and press **A** to save. Line up horizontally with an enemy and hold **L** without pressing the D-pad for about 0.3 seconds. When **LOCKED** appears, the game adjusts your vertical aim. Keep holding L and press R to fire. Smoke blocks detection. Aim assist is disabled in Link play.
 
-En partida local, pulsa **Start** y luego **A** para cambiar forma, color, tamaño, grosor, separación y contorno de la mira. En la pausa, **← / →** cambia las órdenes a los bots. Puedes pedirles que te sigan, cubran una posición o vayan al objetivo.
+In local play, press **Start**, then **A** to adjust crosshair shape, color, size, width, gap and outline. While paused, use **← / →** to order bots to follow, hold a position or attack an objective.
 
-| Mira | Perfil | Órdenes |
+| Crosshair | Profile | Team orders |
 |:---:|:---:|:---:|
-| ![Mira circular blanca](img/link4/mira.png) | ![Ajustes de sensibilidad, asistencia y recogida](img/link4/perfil.png) | ![Plano de Dust II con la orden Seguidme](img/link4/ordenes.png) |
+| ![Crosshair settings](img/link4/en-crosshair.png) | ![Sensitivity and aim assist](img/link4/en-profile.png) | ![Team orders](img/link4/en-pause.png) |
 
-## Armería
+## Armory
 
-Prueba las 24 armas de fuego, el cuchillo, las tres granadas, la C4 y el escudo con USP. En **Armería**, usa **↑ / ↓** para cambiar de categoría y **← / →** para elegir arma. **R** prueba el ataque y **L** reproduce la recarga o el equipamiento. Sobre el cuchillo, **Select** alterna entre **Clásico** y **Butterfly Vanilla**.
+Try 24 firearms, a knife, three grenade types, C4 and a shield with a USP. Use **↑ / ↓** to switch categories and **← / →** to choose a weapon. **R** previews an attack. **L** previews reloading or drawing. On the knife, press **Select** to switch between **Classic** and **Butterfly Vanilla**.
 
-| Clásico | Butterfly Vanilla | Inspección |
+| Classic | Butterfly Vanilla | Inspection |
 |:---:|:---:|:---:|
-| ![Cuchillo clásico](img/link4/clasico.png) | ![Selección de Butterfly en la armería](img/link4/vanilla.png) | ![Butterfly durante la inspección](img/link4/butterfly.png) |
+| ![Classic knife](img/link4/clasico.png) | ![Butterfly selection](img/link4/vanilla.png) | ![Butterfly inspection](img/link4/butterfly.png) |
 
-Pulsa **R** en el menú principal para cambiar de acabado. Ámbar, Glaciar y Rubí se desbloquean a las 3, 12 y 30 bajas. Pulsa **R** de nuevo para consultar el historial de armas y los retos.
+Press **R** on the main menu to change your finish. Amber, Glacier and Ruby unlock at 3, 12 and 30 kills. Press **R** again to see weapon stats and challenges.
 
-### Visores y silenciadores
+### Scopes and suppressors
 
-- **AUG y SG 552** alternan entre vista normal y 2× con un toque en **L**. El arma permanece visible.
-- **AWP, Scout, G3SG1 y SG 550** pasan de vista normal a 2×, luego a 4× y después vuelven a la vista normal. La retícula negra del visor sustituye a la mira personalizada.
-- **M4A1 y USP** conservan por separado el ajuste del silenciador. Para cambiarlo, suelta primero L si estás usando la asistencia y pulsa **L + R** a la vez, sin tocar la cruceta.
+- **AUG and SG 552** toggle between normal and 2× zoom with **L**. The weapon stays visible.
+- **AWP, Scout, G3SG1 and SG 550** cycle through normal, 2× and 4×. The black scope reticle replaces your custom crosshair.
+- **M4A1 and USP** remember their suppressor settings separately. Release L if using aim assist, then press **L + R** together without touching the D-pad.
 
-| AUG a 2× | AWP a 4× | M4A1 con silenciador |
+| AUG at 2× | AWP at 4× | Suppressed M4A1 |
 |:---:|:---:|:---:|
-| ![AUG con el arma visible](img/link4/aug.png) | ![Cruceta negra del AWP](img/link4/awp.png) | ![M4A1 silenciada](img/link4/m4.png) |
+| ![AUG](img/link4/aug.png) | ![AWP scope](img/link4/awp.png) | ![Suppressed M4A1](img/link4/m4.png) |
 
-Las granadas rebotan. La HE daña a quienes estén cerca, la flash deslumbra y [el humo](img/link4/smoke.png) bloquea la visión de jugadores y bots. Puedes llevar una HE, dos flash y una de humo.
+Grenades bounce. HE damages nearby players, flashbangs blind them and [smoke](img/link4/smoke.png) blocks vision for players and bots. You can carry one HE, two flashbangs and one smoke grenade.
 
-## Mapas
+## Maps
 
 | Dust II · `de_dust2` | Inferno · `de_inferno` | Aztec · `de_aztec` |
 |:---:|:---:|:---:|
@@ -121,79 +101,104 @@ Las granadas rebotan. La HE daña a quienes estén cerca, la flash deslumbra y [
 | **Nuke · `de_nuke`** | **Train · `de_train`** | **Dust · `de_dust`** |
 | ![Nuke](img/link4/nuke.png) | ![Train](img/link4/train.png) | ![Dust](img/link4/dust.png) |
 | **Italy · `cs_italy`** | **Vertigo · `de_vertigo`** | **Assault · `cs_assault`** |
-| ![Una gallina en Italy](img/link4/italy.png) | ![Vertigo](img/link4/vertigo.png) | ![Almacén de Assault](img/link4/assault.png) |
+| ![Chicken on Italy](img/link4/italy.png) | ![Vertigo](img/link4/vertigo.png) | ![Assault warehouse](img/link4/assault.png) |
 
-**Bomba.** En los siete mapas `de_`, si llevas la C4, quédate quieto en A o B y mantén **Select** durante 3 segundos. Como CT, mantén **Select** junto a la bomba durante 10 segundos para desactivarla. Con kit bastan 5 segundos.
+**Bomb defusal.** On the seven `de_` maps, stand still at A or B with C4 and hold **Select** for 3 seconds to plant. As a CT, hold **Select** near the bomb for 10 seconds to defuse it, or 5 seconds with a kit.
 
-**Rescate.** En Italy y Assault, los CT mantienen **Select** cerca de los [cuatro rehenes](img/link4/rescate.png) y cubren su salida hasta la zona de rescate. El plano indica los rehenes con **H** y la zona de rescate con **R**. En Cable Link, estos dos mapas se juegan por eliminación.
+**Hostage rescue.** On Italy and Assault, CTs hold **Select** near the [four hostages](img/link4/rescate.png) and cover their escape. The overview marks hostages with **H** and the rescue zone with **R**. In Link play these two maps use elimination rules.
 
-## Modos de juego
+## Game modes
 
-| Modo local | Objetivo |
+| Local mode | Objective |
 |---|---|
-| Clásico | Ganar 8 o 16 rondas con tu equipo |
-| Deathmatch | Llegar a 20 bajas o acabar con más bajas que muertes |
-| Gun Game | Conseguir una baja con cada una de las diez armas, de la Glock al cuchillo |
-| Supervivencia | Resistir oleadas con reabastecimiento y un líder reforzado cada tres oleadas |
-| Precisión | Acertar al menos 15 de 20 disparos en 60 segundos |
-| Velocidad | Lograr 10 bajas con armas de fuego en 30 segundos |
-| Competitivo | Ganar 9 rondas. Se cambia de bando tras la octava y un empate a 8 se resuelve en la ronda 17 |
-| Torneo | Ganar dos rondas por mapa en cuartos, semifinal y final contra Halcón, Cobra y Titán |
-| Entrenamiento | Practicar con blancos sin afectar al historial de armas |
+| Classic | Win 8 or 16 rounds with your team |
+| Deathmatch | Reach 20 kills or finish with more kills than deaths |
+| Gun Game | Get one kill with each of ten weapons, from the Glock to the knife |
+| Survival | Survive waves with resupplies and a tougher leader every third wave |
+| Accuracy | Land at least 15 of 20 shots in 60 seconds |
+| Speed | Get 10 kills with firearms in 30 seconds |
+| Competitive | Win 9 rounds. Switch sides after round 8 and play a tiebreaker at 8–8 |
+| Tournament | Win two rounds per map in the quarterfinal, semifinal and final against Falcon, Cobra and Titan |
+| Training | Practice on targets without affecting your weapon stats |
 
 ## Cable Link
 
-**Para un 2 contra 2 sin bots** hacen falta cuatro GBA, una copia de la misma versión en cada consola y tres cables Game Link de GBA con el sistema oficial. Conecta los cables con las consolas apagadas. La [guía de Link4](Guia-Link4.md) enlaza al esquema de conexión y las combinaciones con bots.
+For **2v2 without bots**, use four GBAs running the same ROM version and three GBA Game Link cables with the official setup. Connect the cables with the consoles powered off. The [Link4 guide in Spanish](Guia-Link4.md) includes a wiring diagram link and team combinations with bots.
 
-1. Abrid **Cable Link / 2P** en cada consola. Aunque la entrada del menú dice «2P», la sala admite **2, 3 o 4 jugadores**.
-2. Elegid el mismo número de consolas con **← / →**, indicad la preferencia de equipo con **↑ / ↓** y pulsad **A**.
-3. J1 elige mapa, tamaño de equipo, dinero y duración de ronda. En **2 contra 2** con cuatro personas en **Auto**, J1 y J3 serán T, J2 y J4 serán CT.
-4. Revisad los equipos y pulsad **A**. Cada jugador compra y pulsa **Start**. La ronda arranca cuando todos estén listos.
+1. Open **Cable Link / 2P** on each console. Despite the menu label, the lobby supports **2, 3 or 4 players**.
+2. Select the same console count on each system with **← / →**. Choose a preferred team with **↑ / ↓** and press **A**.
+3. P1 selects the map, team size, starting money and round time. In a four-player 2v2 with everyone on **Auto**, P1 and P3 play T, while P2 and P4 play CT.
+4. Check the teams and press **A**. Everyone buys equipment and presses **Start**. The round starts when all players are ready.
 
-**Start** pausa a todos. En pausa, **B** termina la sesión para todos. Si se corta el enlace, volved al menú y cread la sala de nuevo.
+**Start** pauses for everyone. While paused, **B** ends the session for everyone. If you disconnect, return to the main menu and create a new room.
 
-![Sala de cuatro, reparto de equipos, baja, recogida de una AK-47 y marcador en mGBA](Link4-GBA.png)
+![Four-player lobby, teams, weapon pickup and scoreboard in mGBA](Link4-GBA.png)
 
-## Vídeo
+## Windows tools
 
-**[I Put Counter-Strike 1.6 on Game Boy Advance](https://youtu.be/SCmvJp9FAH4)** · Narración y subtítulos en inglés. Los menús del juego están en español.
+**[Download the original Link4 ROM for both tools](https://raw.githubusercontent.com/papielguapo/cs16-gba/main/CS16-GBA.gba)** · [Arcos P5 and Skin Studio for Windows x64](https://github.com/papielguapo/cs16-gba/releases/download/arcos-p5-v1.0.0/Arcos-P5-Skin-Studio-win64.zip) · [Individual downloads](https://github.com/papielguapo/cs16-gba/releases/tag/arcos-p5-v1.0.0)
 
-| Tiempo | Escena |
+Both tools require .NET Framework 4.8 and use Spanish labels. Start each tool with the original `CS16-GBA.gba`. The current tools reject the bilingual ROM and cannot apply one patch on top of the other.
+
+### CS Arcos P5
+
+Run `Arcos-P5.exe` to create a copy with **cs_arcos** in place of Assault. Choose classic hostages or four custom adult characters in underwear. Go up to the fifth floor and hold **Select** near each group to start the rescue. Everyone in a Link session must use the same patched copy. The rescue was tested with two and four emulated systems.
+
+### Skin Studio
+
+**[Download the editor](https://github.com/papielguapo/cs16-gba/releases/download/skin-studio-v1.0.0/CS16-Skin-Studio.exe)** · [Editor with original ROM](https://github.com/papielguapo/cs16-gba/releases/download/skin-studio-v1.0.0/CS16-Skin-Studio-win64.zip) · [Spanish guide and source](skin-studio/)
+
+Open the original Link4 ROM and drag in a CS 1.6 `v_*.mdl` file or ZIP. Choose a weapon slot. Click **Calcular** to check capacity and **Compilar ROM** to save a new copy. In that copy, open **Armería**, choose the weapon and press **Select** to cycle through skins. The game remembers your choice.
+
+<a href="skin-studio/"><img src="img/link4/studio.png" width="840" alt="Butterfly preview with position and animation controls"></a>
+
+| Classic knife | Butterfly Vanilla | Imported Butterfly Fade |
+|:---:|:---:|:---:|
+| ![Classic](img/link4/skin-classic.png) | ![Vanilla](img/link4/skin-vanilla.png) | ![Fade](img/link4/skin-fade.png) |
+
+Import up to 15 variants per weapon if space permits. Choose one player model per side in Windows. **Ampliar espacio** frees space by reusing some frames in stock reload and draw animations. The screenshots show tests with models by alton1k and crazyPigeon. Their skin packs are not included.
+
+## Video
+
+**[I Put Counter-Strike 1.6 on Game Boy Advance](https://youtu.be/SCmvJp9FAH4)** has English narration and subtitles. The recording shows the original Spanish interface.
+
+| Time | Chapter |
 |---|---|
-| [0:00](https://youtu.be/SCmvJp9FAH4?t=0) | La ROM de 32 MiB y la intro |
-| [0:12](https://youtu.be/SCmvJp9FAH4?t=12) | Personalización de la mira, puntería y movimiento |
-| [0:22](https://youtu.be/SCmvJp9FAH4?t=22) | Compra, órdenes a los bots y reto de 20 disparos |
-| [0:34](https://youtu.be/SCmvJp9FAH4?t=34) | Butterfly, retroceso de la AK y silenciador de la M4A1 |
-| [0:52](https://youtu.be/SCmvJp9FAH4?t=52) | Zoom del AWP, HE, flash y humo. **Destello blanco cerca de 1:04** |
-| [1:12](https://youtu.be/SCmvJp9FAH4?t=72) | Los nueve mapas, las gallinas de Italy y el rescate en Assault |
-| [1:34](https://youtu.be/SCmvJp9FAH4?t=94) | Cuatro jugadores, 2 contra 2 y recogida de armas |
-| [1:50](https://youtu.be/SCmvJp9FAH4?t=110) | Plantado y desactivación en B |
+| [0:00](https://youtu.be/SCmvJp9FAH4?t=0) | The 32 MiB ROM and intro |
+| [0:12](https://youtu.be/SCmvJp9FAH4?t=12) | Crosshair settings, aiming and movement |
+| [0:22](https://youtu.be/SCmvJp9FAH4?t=22) | Shopping, bot orders and the 20-shot challenge |
+| [0:34](https://youtu.be/SCmvJp9FAH4?t=34) | Butterfly knife, AK recoil and M4A1 suppressor |
+| [0:52](https://youtu.be/SCmvJp9FAH4?t=52) | AWP zoom, HE, flashbang and smoke. **Bright flash around 1:04** |
+| [1:12](https://youtu.be/SCmvJp9FAH4?t=72) | All nine maps, chickens on Italy and hostage rescue on Assault |
+| [1:34](https://youtu.be/SCmvJp9FAH4?t=94) | Four-player 2v2 and weapon pickup |
+| [1:50](https://youtu.be/SCmvJp9FAH4?t=110) | Planting and defusing at B |
 
-Vídeo y capturas de mGBA. Algunas escenas usan posiciones e inventarios preparados para la demostración. En el 2 contra 2 se simula el enlace entre cuatro instancias del emulador. La voz en inglés y la música original se generaron con Sound.
+Footage and screenshots were captured in mGBA. Some scenes use preset positions and inventories. The 2v2 demonstration simulates a link between four emulator instances. Sound generated the English narration and original music.
 
-[Vídeo anterior en Dust II · MP4 con sonido](https://raw.githubusercontent.com/papielguapo/cs16-gba/main/video/CS16-GBA-Dust2.mp4) · Versión anterior de la ROM. Contiene un destello blanco en 0:50.
+[Earlier Dust II video with sound](https://raw.githubusercontent.com/papielguapo/cs16-gba/main/video/CS16-GBA-Dust2.mp4) shows an older ROM build. **Bright flash at 0:50.**
 
-## Rendimiento
+## Performance
 
-| Prueba en mGBA | Media de los nueve mapas |
+| Original Link4 test in mGBA | Nine-map average |
 |---|---:|
-| Movimiento en solitario | 15,58 FPS |
-| Combate en solitario | 15,85 FPS |
-| Giro con cuatro jugadores simulados | 13,38 FPS |
+| Single-player movement | 15.58 FPS |
+| Single-player combat | 15.85 FPS |
+| Turning with four simulated players | 13.38 FPS |
 
-**El objetivo de 30 FPS sostenidos sigue pendiente.** El contador puede subir con la cámara quieta. La [guía de rendimiento por mapa](Guia-Link4.md#rendimiento-en-los-nueve-mapas) explica los recorridos y las mediciones.
+**Sustained 30 FPS remains a goal.** The counter can rise when the camera is stationary. See the [per-map benchmarks in Spanish](Guia-Link4.md#rendimiento-en-los-nueve-mapas) for routes and measurements.
 
-En 630 vistas de referencia se conservaron el color y la profundidad del escenario respecto a Competitivo. En una comparación de la interfaz de Train cambiaron un punto del radar y un aviso de radio. Las 16 pruebas del enlace simulado dieron 38.094 comparaciones de posiciones sin discrepancias. La simulación omite el tiempo que un cable físico tarda en transmitir los datos.
+All 630 reference views matched the Competitive build in scene color and depth. One Train interface comparison showed a different radar dot and radio notification. Across 16 simulated Link tests, all 38,094 position comparisons matched. Simulation excludes physical cable transmission time.
 
 <details>
-<summary>Verificar la descarga original</summary>
+<summary>Verify the ROM downloads</summary>
 
-Archivo `CS16-GBA.gba` de 33 554 432 bytes. La huella SHA-256 corresponde a la ROM sin personalizar.
+Both files are 33,554,432 bytes. Compare the SHA-256 hash of your unmodified download with the corresponding value below.
 
 ```text
-dc20d61934476b99237678f3330c5e3f8fded4e7dac221bb1a139d6d6b1ebb37
+7394a06f615f3fe178f6f473472d178f442d2668af82765bec43a4773979137d  CS16-GBA-EN-ES.gba
+dc20d61934476b99237678f3330c5e3f8fded4e7dac221bb1a139d6d6b1ebb37  CS16-GBA.gba
 ```
 
 </details>
 
-Proyecto de aficionados de papielguapo sin afiliación oficial con Valve ni Nintendo. Counter-Strike, sus mapas, modelos, texturas y sonidos pertenecen a sus respectivos titulares.
+Fan project by papielguapo. Unaffiliated with Valve or Nintendo. Counter-Strike and its maps, models, textures and sounds belong to their respective owners.
