@@ -26,17 +26,21 @@ public sealed class Cart
     public Cart(string file){
         FileName=Path.GetFullPath(file);
         using(var s=File.OpenRead(FileName))using(var r=new BinaryReader(s)){
-            Check(s.Length==33554432,"Esta ROM no es Link4. Usa la copia original de 32 MiB del repositorio.");
+            Check(s.Length==33554432,"Select an original 32 MiB Link4 ROM.");
             Source=r.ReadBytes(33554432);
         }
-        Check(Hash(Source)==Fingerprint,"La ROM no coincide con Link4. Abre CS16-GBA.gba original, sin skins ni otros cambios.");
+        if(Hash(Source)=="9d097d808212bd06f14e09c5d2d51c512bc88582a2482edb0a874601b111d83d"){
+            var original=Engine(true);
+            Buffer.BlockCopy(original,0,Source,0,Source.Length);
+        }
+        Check(Hash(Source)==Fingerprint,"Select CS16-GBA.gba (World or original Link4) without modifications.");
     }
-    byte[] Engine(){
+    byte[] Engine(bool reverse=false){
         var b=(byte[])Source.Clone();
         using(var f=Assembly.GetExecutingAssembly().GetManifestResourceStream("engine"))
         using(var zip=new GZipStream(f,CompressionMode.Decompress))
         using(var r=new BinaryReader(zip)){
-            Check(r.ReadInt32()==0x314d5343,"Motor no compatible.");
+            Check(r.ReadInt32()==0x314d5343,"Unsupported engine.");
             offsets=r.ReadInt32();bounds=r.ReadInt32();fallmeta=r.ReadInt32();
             fallframes=r.ReadInt32();r.ReadInt32();blocks=r.ReadInt32();
             for(int i=0;i<3;i++){
@@ -44,7 +48,7 @@ public sealed class Cart
                 var diff=r.ReadBytes(n);
                 for(int j=0;j<n;j++)b[a+j]^=diff[j];
             }
-            using(var sha=SHA256.Create())Check(sha.ComputeHash(b).SequenceEqual(r.ReadBytes(32)),"El motor está dañado.");
+            if(!reverse)using(var sha=SHA256.Create())Check(sha.ComputeHash(b).SequenceEqual(r.ReadBytes(32)),"Damaged engine data.");
         }
         return b;
     }
@@ -76,14 +80,14 @@ public sealed class Cart
         var pixels=Enumerable.Repeat((ushort)65535,38400).ToArray();
         for(int i=0;i<n;i++,run+=4){
             int p=U(b,run),w=U(b,run+2);
-            Check(p+w<=38400 && p%240+w<=240,"Fila de arma fuera del fotograma.");
+            Check(p+w<=38400 && p%240+w<=240,"Weapon row outside frame.");
             for(int j=0;j<w;j++){
                 int x=b[idx++];
                 if(x==255){pixels[p++]=(ushort)U(b,extra);extra+=2;}
-                else{Check(x<nc,"Índice de color no válido.");pixels[p++]=(ushort)U(b,pal+x*2);}
+                else{Check(x<nc,"Invalid color index.");pixels[p++]=(ushort)U(b,pal+x*2);}
             }
         }
-        Check(extra==end,"Paleta de arma incompleta.");
+        Check(extra==end,"Incomplete palette.");
         return pixels;
     }
     // Both arenas are four-byte aligned. The 484-byte directory in the middle
@@ -92,11 +96,11 @@ public sealed class Cart
         int a=Start,b=Table+Header;
         public int Available {get{return Table-a+End-b;}}
         public int Allocate(int n,bool optional=false) {
-            if(n<0||(n&3)!=0)throw new InvalidDataException("Alineación incorrecta.");
+            if(n<0||(n&3)!=0)throw new InvalidDataException("Invalid alignment.");
             if(a+n<=Table){int p=a;a+=n;return p;}
             if(b+n<=End){int p=b;b+=n;return p;}
             if(optional)return -1;
-            throw new InvalidDataException("El conjunto supera los 32 MiB. Activa «Ampliar espacio», reduce los fotogramas de las skins o quita un modelo.");
+            throw new InvalidDataException("Over 32 MiB. Expand space, reduce sampling or remove a model.");
         }
     }
     int[] Remap(bool compact){
@@ -116,16 +120,16 @@ public sealed class Cart
         while(U(b,k)!=65535){int n=U(b,k+2)+(U(b,k)&1);k+=4+2*((n+1)&~1);}
         return k+4-a;
     }
-    public byte[] Build(List<Skin> items,bool compact,Action<string> progress){
-        Check(items.Count>0,"Importa al menos una skin.");
+    public byte[] Build(List<Skin> items,bool compact,Action<string> progress,byte[] spray=null){
+        Check(items.Count>0||spray!=null,"Import at least one skin.");
         foreach(var group in items.GroupBy(s=>s.Slot)){
-            Check(group.Key>=0&&group.Key<32&&group.Count()<=15,"Máximo 15 variantes por arma o equipo.");
-            Check(group.Count(s=>s.Active)==1,"Marca una variante inicial para "+Skin.Names[group.Key]+".");
+            Check(group.Key>=0&&group.Key<32&&group.Count()<=15,"Up to 15 variants per slot.");
+            Check(group.Count(s=>s.Active)==1,"Choose a default for "+Skin.Names[group.Key]+".");
         }
         foreach(var s in items.Where(s=>!s.Player||s.Active))s.Bake(Source,progress);
         int used=items.Sum(s=>s.ByteSize),cap=Capacity(compact);
-        Check(used<=cap,"Faltan "+((used-cap+1023)/1024)+" KiB. "+(compact?"Reduce el muestreo de los modelos o quita alguno.":"Activa «Ampliar espacio» o reduce el muestreo de los modelos."));
-        progress("Empaquetando el banco de armas");
+        Check(used<=cap,"Short by "+((used-cap+1023)/1024)+" KiB. "+(compact?"Reduce sampling or remove a model.":"Expand space or reduce sampling."));
+        progress("Packing weapons");
         var b=Engine();
         Array.Clear(b,Start,End-Start);
         var bank=new Arena();var packed=new Dictionary<int,int>();
@@ -147,7 +151,7 @@ public sealed class Cart
                 int head=bank.Allocate(28+flat.Length*4);
                 D(b,dir+4*j,Base+head);
                 var name=Encoding.ASCII.GetBytes(new string(s.Name.Where(c=>c>=32&&c<=126).Take(15).ToArray()));
-                Check(name.Length>0,"Escribe un nombre válido para "+Skin.Names[s.Slot]+".");
+                Check(name.Length>0,"Enter a valid name for "+Skin.Names[s.Slot]+".");
                 Buffer.BlockCopy(name,0,b,head,name.Length);
                 var muzzle=s.Muzzle(Source);
                 b[head+26]=(byte)muzzle[0];b[head+27]=(byte)muzzle[1];
@@ -169,12 +173,12 @@ public sealed class Cart
             Buffer.BlockCopy(Source,Table+old,b,pos,n);D(b,Table+244+i*4,Base+pos);CacheCount++;
         }
         foreach(Skin s in items.Where(x=>x.Player&&x.Active))WritePlayer(b,s);
-        progress("Verificando la ROM de 32 MiB");
+        progress("Verifying 32 MiB ROM");
         using(var sha=SHA256.Create())Buffer.BlockCopy(sha.ComputeHash(b),0,b,Table+240,4);
-        Check(b.Take(192).SequenceEqual(Source.Take(192))&&b.Length==33554432,"La cabecera GBA ha cambiado.");
+        Check(b.Take(192).SequenceEqual(Source.Take(192))&&b.Length==33554432,"GBA header changed.");
         for(int i=0;i<1728;i++){
             int p=I(b,offsets+4*i)+Start;
-            Check(p==packed[Original(remap[i],Source)]&&Size(b,p)==Size(Source,Original(remap[i],Source)),"Puntero de animación no válido.");
+            Check(p==packed[Original(remap[i],Source)]&&Size(b,p)==Size(Source,Original(remap[i],Source)),"Invalid animation pointer.");
         }
         foreach(var g in items.Where(x=>!x.Player).GroupBy(x=>x.Slot)){
             int dir=I(b,Table+8*g.Key+4)-Base,ix=0;
@@ -182,10 +186,14 @@ public sealed class Cart
                 int head=I(b,dir+ix++*4)-Base,k=0;
                 foreach(var data in s.Encoded.SelectMany(e=>e)){
                     int a=I(b,head+28+4*k++)-Base;
-                    Check(a>=Start&&a+data.Length<=End&&Size(b,a)==data.Length,"No se pudo verificar una animación.");
+                    Check(a>=Start&&a+data.Length<=End&&Size(b,a)==data.Length,"Could not verify an animation.");
                     Unpack(b,a);
                 }
             }
+        }
+        if(spray!=null){
+            Check(spray.Length==2048,"Invalid spray.");
+            Buffer.BlockCopy(spray,0,b,0x1fff000,2048);
         }
         return b;
     }
@@ -227,12 +235,12 @@ public sealed class Cart
         }
     }
     public static void SaveNew(string path,byte[] rom){
-        if(!path.EndsWith(".gba",StringComparison.OrdinalIgnoreCase))throw new IOException("Usa la extensión .gba.");
-        if(File.Exists(path))throw new IOException("El archivo ya existe. Elige un nombre nuevo para conservarlo.");
+        if(!path.EndsWith(".gba",StringComparison.OrdinalIgnoreCase))throw new IOException("Use the .gba extension.");
+        if(File.Exists(path))throw new IOException("File already exists. Choose another name.");
         string tmp=path+"."+Guid.NewGuid().ToString("N")+".tmp";
         try{
             using(var s=new FileStream(tmp,FileMode.CreateNew,FileAccess.Write,FileShare.None)){s.Write(rom,0,rom.Length);s.Flush(true);}
-            Check(Hash(File.ReadAllBytes(tmp))==Hash(rom),"Falló la comprobación de la copia guardada.");
+            Check(Hash(File.ReadAllBytes(tmp))==Hash(rom),"Saved file verification failed.");
             File.Move(tmp,path);
         }finally{if(File.Exists(tmp))File.Delete(tmp);}
     }

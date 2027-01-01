@@ -1,8 +1,8 @@
 # CS 1.6 for Game Boy Advance
 
-**[Download the English / Spanish ROM · 32 MiB](https://raw.githubusercontent.com/papielguapo/cs16-gba/main/CS16-GBA-EN-ES.gba)** · [Leer en español](README.es.md) · [Watch on YouTube](https://youtu.be/SCmvJp9FAH4)
+**[Download the English / Spanish ROM · 32 MiB](https://raw.githubusercontent.com/papielguapo/cs16-gba/main/CS16-GBA.gba)** · [Leer en español](README.es.md) · [Watch on YouTube](https://youtu.be/SCmvJp9FAH4)
 
-**Press L on the main menu to switch between English and Spanish.** The game starts in Spanish and saves your choice. The language setting covers menus, controls, match messages and the HUD. Voice clips and embedded artwork are unchanged.
+**Press L on the main menu to switch between English and Spanish.** The game defaults to English and saves your choice. The language setting covers menus, controls, match messages and the HUD. Voice clips and embedded artwork are unchanged.
 
 Play Dust II against bots, rescue four hostages on Assault or set up a 2v2 match with friends. Link4 includes nine maps and supports two to four systems. Link play has been tested in emulation and still needs verification on physical hardware.
 
@@ -15,7 +15,9 @@ Play Dust II against bots, rescue four hostages on Assault or set up a 2v2 match
 
 ## Quick start
 
-1. Open `CS16-GBA-EN-ES.gba` in mGBA. Press a button to skip the [intro](img/intro.gif). Press **L** for English, then **A** on **New game**.
+[Download the ROM and editor together](https://github.com/papielguapo/cs16-gba/releases/download/world-v2.0.0/CS16-GBA-Windows.zip) · [Dust II 2v2 video](https://github.com/papielguapo/cs16-gba/releases/download/world-v2.0.0/CS16-Dust2-2v2.mp4)
+
+1. Open `CS16-GBA.gba` in mGBA. Press a button to skip the [intro](img/intro.gif). Press **A** on **New game**.
 2. On **Map**, press **← / →** to change maps. Press **Select** for the overview and **B** to return. Press **↑** from Map to jump to **Mode**.
 3. Try **Dust II**, **Classic / 8** and **3 vs 3**. Press **A** and choose a side. Terrorists (T) start with an AK-47 and Glock 18. Counter-Terrorists (CT) start with an M4A1 and USP.
 4. In the shop, switch categories with **← / →**, select an item with **↑ / ↓** and press **A** to buy. Press **Start** to join the round.
@@ -24,7 +26,7 @@ Play Dust II against bots, rescue four hostages on Assault or set up a 2v2 match
 |:---:|:---:|:---:|
 | ![English menu](img/link4/en-menu.png) | ![Setup](img/link4/en-setup.png) | ![Shop](img/link4/en-buy.png) |
 
-Back up your battery save before upgrading. To keep your profile, copy the old `.sav` file to `CS16-GBA-EN-ES.sav` next to the new ROM. Start from a fresh boot. Avoid loading save states from other versions.
+Back up your battery save before upgrading. To keep your profile, copy the old `.sav` file to `CS16-GBA.sav` next to the new ROM. Start from a fresh boot. Avoid loading save states from other versions.
 
 ## Controls
 
@@ -63,7 +65,9 @@ Hold **Select**, then tap the second button 0.1 to 0.25 seconds later. For picku
 
 ### Aim assist
 
-Press **R** on the main menu. Set **Aim assist L** to **Low**, **Medium** or **High** and press **A** to save. Line up horizontally with an enemy and hold **L** without pressing the D-pad for about 0.3 seconds. When **LOCKED** appears, the game adjusts your vertical aim. Keep holding L and press R to fire. Smoke blocks detection. Aim assist is disabled in Link play.
+Press **R** at the main menu or **Start → R** during a local round. Adjust X and Y sensitivity independently from 1 to 5. Choose **Slow**, **Normal** or **Run** under **Move speed**. Press **A** to save or **B** to cancel.
+
+Set **Aim assist L** to **Off**, **Low**, **Medium**, **High** or **Auto**. Hold **L** with the D-pad released for about 0.3 seconds. Auto helps align both axes. Press **R** to shoot. Smoke blocks detection. Link disables aim assist.
 
 In local play, press **Start**, then **A** to adjust crosshair shape, color, size, width, gap and outline. While paused, use **← / →** to order bots to follow, hold a position or attack an objective.
 
@@ -136,29 +140,15 @@ For **2v2 without bots**, use four GBAs running the same ROM version and three G
 
 ## Windows tools
 
-**[Download the original Link4 ROM for both tools](https://raw.githubusercontent.com/papielguapo/cs16-gba/main/CS16-GBA.gba)** · [Arcos P5 and Skin Studio for Windows x64](https://github.com/papielguapo/cs16-gba/releases/download/arcos-p5-v1.0.0/Arcos-P5-Skin-Studio-win64.zip) · [Individual downloads](https://github.com/papielguapo/cs16-gba/releases/tag/arcos-p5-v1.0.0)
+[Skin Studio 2 for Windows x64](https://github.com/papielguapo/cs16-gba/releases/download/world-v2.0.0/CS16-Skin-Studio.exe) · [Setup and source](skin-studio/)
 
-Both tools require .NET Framework 4.8 and use Spanish labels. Start each tool with the original `CS16-GBA.gba`. The current tools reject the bilingual ROM and cannot apply one patch on top of the other.
+Drop in a CS 1.6 weapon model or ZIP and preview it. Use **Add spray** for a PNG, JPEG or BMP. Choose **Build ROM** to save a new copy. In game, face a nearby wall and press **Select + Start**. The spray is local to your screen, including in Link play. Each round starts with a clean wall.
 
-### CS Arcos P5
-
-Run `Arcos-P5.exe` to create a copy with **cs_arcos** in place of Assault. Choose classic hostages or four custom adult characters in underwear. Go up to the fifth floor and hold **Select** near each group to start the rescue. Everyone in a Link session must use the same patched copy. The rescue was tested with two and four emulated systems.
-
-### Skin Studio
-
-**[Download the editor](https://github.com/papielguapo/cs16-gba/releases/download/skin-studio-v1.0.0/CS16-Skin-Studio.exe)** · [Editor with original ROM](https://github.com/papielguapo/cs16-gba/releases/download/skin-studio-v1.0.0/CS16-Skin-Studio-win64.zip) · [Spanish guide and source](skin-studio/)
-
-Open the original Link4 ROM and drag in a CS 1.6 `v_*.mdl` file or ZIP. Choose a weapon slot. Click **Calcular** to check capacity and **Compilar ROM** to save a new copy. In that copy, open **Armería**, choose the weapon and press **Select** to cycle through skins. The game remembers your choice.
-
-<a href="skin-studio/"><img src="img/link4/studio.png" width="840" alt="Butterfly preview with position and animation controls"></a>
-
-| Classic knife | Butterfly Vanilla | Imported Butterfly Fade |
-|:---:|:---:|:---:|
-| ![Classic](img/link4/skin-classic.png) | ![Vanilla](img/link4/skin-vanilla.png) | ![Fade](img/link4/skin-fade.png) |
-
-Import up to 15 variants per weapon if space permits. Choose one player model per side in Windows. **Ampliar espacio** frees space by reusing some frames in stock reload and draw animations. The screenshots show tests with models by alton1k and crazyPigeon. Their skin packs are not included.
+![Skin Studio with a custom spray](img/link4/studio2.png)
 
 ## Video
+
+[Watch a full Dust II 2v2 round · MP4 · 24 seconds](https://github.com/papielguapo/cs16-gba/releases/download/world-v2.0.0/CS16-Dust2-2v2.mp4). Four linked emulator instances use scripted controller inputs. Terrorists are on the left and CTs on the right. Audio comes from player one.
 
 **[I Put Counter-Strike 1.6 on Game Boy Advance](https://youtu.be/SCmvJp9FAH4)** has English narration and subtitles. The recording shows the original Spanish interface.
 
@@ -179,26 +169,8 @@ Footage and screenshots were captured in mGBA. Some scenes use preset positions 
 
 ## Performance
 
-| Original Link4 test in mGBA | Nine-map average |
-|---|---:|
-| Single-player movement | 15.58 FPS |
-| Single-player combat | 15.85 FPS |
-| Turning with four simulated players | 13.38 FPS |
+A repeated combat test in mGBA across all nine maps averaged **15.99 FPS** in v2 compared with **15.84 FPS** in the previous bilingual build. The test counted fresh frames over 600 refreshes per map and side. All 342 reference views matched in scene color and depth. Sustained 30 FPS is still a goal. [Earlier Link4 benchmarks in Spanish](Guia-Link4.md#rendimiento-en-los-nueve-mapas)
 
-**Sustained 30 FPS remains a goal.** The counter can rise when the camera is stationary. See the [per-map benchmarks in Spanish](Guia-Link4.md#rendimiento-en-los-nueve-mapas) for routes and measurements.
-
-All 630 reference views matched the Competitive build in scene color and depth. One Train interface comparison showed a different radar dot and radio notification. Across 16 simulated Link tests, all 38,094 position comparisons matched. Simulation excludes physical cable transmission time.
-
-<details>
-<summary>Verify the ROM downloads</summary>
-
-Both files are 33,554,432 bytes. Compare the SHA-256 hash of your unmodified download with the corresponding value below.
-
-```text
-7394a06f615f3fe178f6f473472d178f442d2668af82765bec43a4773979137d  CS16-GBA-EN-ES.gba
-dc20d61934476b99237678f3330c5e3f8fded4e7dac221bb1a139d6d6b1ebb37  CS16-GBA.gba
-```
-
-</details>
+ROM SHA-256 · `9d097d808212bd06f14e09c5d2d51c512bc88582a2482edb0a874601b111d83d`
 
 Fan project by papielguapo. Unaffiliated with Valve or Nintendo. Counter-Strike and its maps, models, textures and sounds belong to their respective owners.

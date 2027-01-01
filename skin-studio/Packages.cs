@@ -59,33 +59,33 @@ public sealed class ModelFile
     static void HeaderCheck(byte[] b)
     {
         Check(b.Length >= Header && I(b, 0) == 0x54534449 && I(b, 4) == 10,
-              "Se necesita un modelo GoldSrc de CS 1.6 (IDST v10).");
-        Check(I(b, 72) == b.Length, "La longitud declarada por el MDL no coincide con el archivo.");
+              "A CS 1.6 GoldSrc model (IDST v10) is required.");
+        Check(I(b, 72) == b.Length, "MDL length mismatch.");
     }
 
     static void Table(byte[] b, int field, int size, int max, string what)
     {
         int n = I(b, field), pos = I(b, field + 4);
         Check(n > 0 && n <= max && pos >= Header && pos <= b.Length - n * size,
-              "Tabla de " + what + " incompleta o fuera de los límites del MDL.");
+              "Invalid table of " + what + " in the MDL file.");
     }
 
     static void CheckTextures(byte[] b)
     {
-        Table(b, 180, 80, 512, "texturas");
+        Table(b, 180, 80, 512, "textures");
         int count = I(b, 180), refs = I(b, 192), families = I(b, 196), skins = I(b, 200);
         Check(refs > 0 && refs <= 1024 && families > 0 && families <= 256 &&
-              skins >= Header && skins <= b.Length - refs * families * 2, "Tabla de materiales no válida.");
+              skins >= Header && skins <= b.Length - refs * families * 2, "Invalid material table.");
         for (int i = 0; i < refs * families; i++)
-            Check(BitConverter.ToUInt16(b, skins + i * 2) < count, "Un material apunta a una textura inexistente.");
+            Check(BitConverter.ToUInt16(b, skins + i * 2) < count, "Missing texture reference.");
         long pixels = 0;
         for (int i = 0, t = I(b, 184); i < count; i++, t += 80)
         {
             int w = I(b, t + 68), h = I(b, t + 72), start = I(b, t + 76);
             Check(w > 0 && h > 0 && w <= 4096 && h <= 4096 && start >= Header &&
-                  start <= b.Length - w * h - 768, "Textura o paleta del MDL incompleta o demasiado grande.");
+                  start <= b.Length - w * h - 768, "Incomplete or oversized texture or palette.");
             pixels += w * h;
-            Check(pixels <= 16 * MiB, "Las texturas superan los 16.777.216 píxeles.");
+            Check(pixels <= 16 * MiB, "Texture limit exceeded (16,777,216 pixels).");
         }
     }
 
@@ -94,17 +94,17 @@ public sealed class ModelFile
         HeaderCheck(b);
         string internalName = Encoding.ASCII.GetString(b, 8, 64).Split('\0')[0].Replace('\\', '/');
         if (OtherView(Stem(name)) || OtherView(Stem(internalName)))
-            throw new InvalidDataException("Usa el modelo de primera persona v_*.mdl en lugar del modelo p_ o w_.");
-        Check(I(b, 204) > 0, "Este MDL solo contiene texturas o secuencias. Abre el modelo principal.");
-        Table(b, 140, 112, 256, "huesos");
-        Table(b, 164, 176, 4096, "animaciones");
-        Table(b, 204, 76, 256, "partes del cuerpo");
+            throw new InvalidDataException("Use a first-person v_*.mdl model instead of p_ or w_.");
+        Check(I(b, 204) > 0, "This file contains only textures or sequences. Open the main model.");
+        Table(b, 140, 112, 256, "bones");
+        Table(b, 164, 176, 4096, "animations");
+        Table(b, 204, 76, 256, "body parts");
         byte[] textures = null;
         if (I(b, 180) == 0)
         {
             string other = name.Substring(0, name.Length - 4) + "T.mdl";
             textures = sibling(other);
-            Check(textures != null, "Falta el archivo de texturas " + Leaf(other) + " junto al modelo.");
+            Check(textures != null, "Missing texture file " + Leaf(other) + " next to the model.");
             HeaderCheck(textures);
         }
         CheckTextures(textures ?? b);
@@ -117,16 +117,16 @@ public sealed class ModelFile
     // Comprobar el tamaño anunciado y el real, incluso con entradas comprimidas.
     static byte[] Load(Stream stream, long length)
     {
-        Check(length >= Header && length <= 16 * MiB, "Cada MDL debe tener entre 244 bytes y 16 MiB.");
+        Check(length >= Header && length <= 16 * MiB, "MDL files must be between 244 bytes and 16 MiB.");
         byte[] b = new byte[(int)length];
         int pos = 0;
         while (pos < b.Length)
         {
             int n = stream.Read(b, pos, b.Length - pos);
-            Check(n > 0, "El MDL está incompleto.");
+            Check(n > 0, "Incomplete MDL.");
             pos += n;
         }
-        Check(stream.ReadByte() == -1, "El MDL supera el tamaño declarado.");
+        Check(stream.ReadByte() == -1, "MDL larger than declared.");
         return b;
     }
 
@@ -137,10 +137,10 @@ public sealed class ModelFile
 
     static List<ModelFile> Archive(Stream f)
     {
-        Check(f.Length <= 128 * MiB, "El ZIP supera los 128 MiB.");
+        Check(f.Length <= 128 * MiB, "ZIP exceeds 128 MiB.");
         using (ZipArchive zip = new ZipArchive(f, ZipArchiveMode.Read))
         {
-            Check(zip.Entries.Count <= 4096, "El ZIP contiene más de 4096 entradas.");
+            Check(zip.Entries.Count <= 4096, "ZIP exceeds 4,096 entries.");
             Dictionary<string, byte[]> files = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
             long total = 0;
             string problem = null;
@@ -151,11 +151,11 @@ public sealed class ModelFile
                     key.Length > 512 || Regex.IsMatch(key, @"(^|/)(\.\.|__MACOSX)(/|$)|[\p{Cc}\p{Cf}]|^/|:") ||
                     Leaf(key).StartsWith("._", StringComparison.Ordinal)) continue;
                 Check(files.Count < 128 && entry.Length >= 0 && entry.Length <= 16 * MiB,
-                      "El ZIP admite hasta 128 modelos, de 16 MiB como máximo cada uno.");
+                      "ZIP limit is 128 models of up to 16 MiB each.");
                 total += entry.Length;
-                Check(total <= 96 * MiB, "Los MDL descomprimidos superan los 96 MiB en total.");
-                Check(!files.ContainsKey(key), "El ZIP contiene nombres de modelo duplicados.");
-                if (entry.Length < Header) { problem = "El MDL está incompleto."; continue; }
+                Check(total <= 96 * MiB, "Unpacked models exceed 96 MiB.");
+                Check(!files.ContainsKey(key), "Duplicate model names in ZIP.");
+                if (entry.Length < Header) { problem = "Incomplete MDL."; continue; }
                 using (Stream input = entry.Open()) files.Add(key, Load(input, entry.Length));
             }
             List<ModelFile> result = new List<ModelFile>();
@@ -179,14 +179,14 @@ public sealed class ModelFile
                 }
                 catch (InvalidDataException ex) { if (problem == null) problem = Leaf(pair.Key) + ". " + ex.Message; }
             }
-            Check(result.Count > 0, problem ?? "El ZIP no contiene modelos v_*.mdl o de personaje de GoldSrc v10.");
+            Check(result.Count > 0, problem ?? "No GoldSrc v10 player or view models found.");
             return result;
         }
     }
 
     public static List<ModelFile> Read(string path)
     {
-        Check(!String.IsNullOrWhiteSpace(path), "Elige un archivo MDL o ZIP.");
+        Check(!String.IsNullOrWhiteSpace(path), "Choose an MDL or ZIP.");
         if (path.EndsWith(".mdl", StringComparison.OrdinalIgnoreCase))
         {
             string name = Path.GetFileName(path);
@@ -202,9 +202,9 @@ public sealed class ModelFile
             }
             return new List<ModelFile> { file };
         }
-        Check(path.EndsWith(".zip", StringComparison.OrdinalIgnoreCase)||path.EndsWith(".cspack", StringComparison.OrdinalIgnoreCase), "Elige un modelo .mdl o un paquete .zip.");
+        Check(path.EndsWith(".zip", StringComparison.OrdinalIgnoreCase)||path.EndsWith(".cspack", StringComparison.OrdinalIgnoreCase), "Choose an .mdl model or a .zip archive.");
         try { using (FileStream f = File.OpenRead(path)) return Archive(f); }
-        catch (InvalidDataException e) { throw new InvalidDataException("No se pudo importar el ZIP. " + e.Message, e); }
+        catch (InvalidDataException e) { throw new InvalidDataException("Could not import ZIP. " + e.Message, e); }
     }
 
     public static string SuggestedName(string path, ModelFile file)

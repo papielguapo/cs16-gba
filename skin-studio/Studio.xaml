@@ -72,10 +72,13 @@
      <Path Stroke="#151B1F" StrokeThickness="2.4" Data="M13,0 V8 M13,18 V26 M0,13 H8 M18,13 H26 M13,3 A10,10 0 1 1 12.99,3 M11,13 H15" HorizontalAlignment="Center" VerticalAlignment="Center"/>
     </Border>
     <StackPanel Margin="12,0,0,0"><TextBlock FontWeight="Bold" FontSize="19">Skin Studio</TextBlock><TextBlock Foreground="{StaticResource muted}" FontFamily="Consolas" FontSize="11">CS 1.6  /  GAME BOY ADVANCE</TextBlock></StackPanel>
-    <Button Name="LoadPack" Content="Abrir pack" Margin="24,0,6,0"/>
-    <Button Name="SavePack" Content="Guardar pack" ToolTip="Guarda los modelos y los ajustes en un archivo local para volver a editarlos."/>
-    <Button x:Name="OpenRom" DockPanel.Dock="Right" Content="Abrir ROM" Margin="19,0,0,0"/>
-    <TextBlock Name="RomName" DockPanel.Dock="Right" MaxWidth="310" Foreground="#9FDABF" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+    <Button Name="LoadPack" Content="Open pack" Margin="24,0,6,0"/>
+    <Button Name="SavePack" Content="Save pack" ToolTip="Save models and settings to a local file for later editing."/>
+    <Button Name="Spray" Margin="12,0,4,0" Content="Add spray" ToolTip="PNG, JPG or BMP · Converted to 32 × 32. Reattach after reopening a pack."/>
+    <Image Name="SprayView" Width="32" Height="32" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+    <Button Name="ClearSpray" Content="×" Padding="6,2" IsEnabled="False" ToolTip="Remove spray"/>
+    <Button x:Name="OpenRom" DockPanel.Dock="Right" Content="Open ROM" Margin="19,0,0,0"/>
+    <TextBlock Name="RomName" DockPanel.Dock="Right" MaxWidth="150" Foreground="#9FDABF" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
    </DockPanel>
   </Border>
   <Grid Grid.Row="1">
@@ -83,24 +86,24 @@
    <Border BorderThickness="0,0,1,0" Background="#171C21" BorderBrush="{StaticResource fine}" Padding="15,17,15,14">
     <DockPanel>
      <StackPanel DockPanel.Dock="Top">
-      <DockPanel><TextBlock x:Name="Total" DockPanel.Dock="Right" Foreground="{StaticResource gold}"/><TextBlock Text="Colección" FontSize="17" FontWeight="SemiBold"/></DockPanel>
-      <Button x:Name="Import" Content="＋  Importar skins" Margin="0,15,0,7" Height="39" Background="#FFBE4A" Foreground="#161A1F"/>
-      <TextBlock Text="Arrastra archivos .mdl o .zip" FontSize="12" Foreground="{StaticResource muted}" TextAlignment="Center" Margin="0,0,0,16"/>
+      <DockPanel><TextBlock x:Name="Total" DockPanel.Dock="Right" Foreground="{StaticResource gold}"/><TextBlock Text="Collection" FontSize="17" FontWeight="SemiBold"/></DockPanel>
+      <Button x:Name="Import" Content="＋  Import skins" Margin="0,15,0,7" Height="39" Background="#FFBE4A" Foreground="#161A1F"/>
+      <TextBlock Text="Drop .mdl or .zip files here" FontSize="12" Foreground="{StaticResource muted}" TextAlignment="Center" Margin="0,0,0,16"/>
      </StackPanel>
      <StackPanel DockPanel.Dock="Bottom">
-      <Button x:Name="Choose" Content="Usar al iniciar" Margin="0,7,0,7"/>
-      <Button x:Name="Remove" Content="Quitar de la lista" Foreground="#EFB7AC" Background="#261F22"/>
+      <Button x:Name="Choose" Content="Use by default" Margin="0,7,0,7"/>
+      <Button x:Name="Remove" Content="Remove from list" Foreground="#EFB7AC" Background="#261F22"/>
      </StackPanel>
      <Grid>
       <ListBox x:Name="Models" BorderThickness="0" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
-      <TextBlock Name="Empty" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="{StaticResource muted}" Margin="12" LineHeight="21" TextAlignment="Center">Importa varias skins para cambiar entre ellas desde la armería.</TextBlock>
+      <TextBlock Name="Empty" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="{StaticResource muted}" Margin="12" LineHeight="21" TextAlignment="Center">Import multiple skins to switch between them in the armory.</TextBlock>
      </Grid>
     </DockPanel>
    </Border>
    <Grid Grid.Column="1" Margin="20,15,20,12">
     <Grid.RowDefinitions><RowDefinition Height="53"/><RowDefinition Height="*"/><RowDefinition Height="50"/><RowDefinition Height="31"/><RowDefinition Height="46"/></Grid.RowDefinitions>
     <DockPanel>
-     <Button x:Name="Scene" DockPanel.Dock="Right" Content="Fondo liso" Padding="10,3" Height="30"/>
+     <Button x:Name="Scene" DockPanel.Dock="Right" Content="Plain background" Padding="10,3" Height="30"/>
      <StackPanel>
       <TextBlock Name="PreviewTitle" Text="AK-47" FontSize="20" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
       <TextBlock Name="Subtitle" FontSize="12" Foreground="{StaticResource muted}" TextTrimming="CharacterEllipsis"/>
@@ -110,48 +113,48 @@
      <Image x:Name="Preview" Stretch="Uniform" RenderOptions.BitmapScalingMode="NearestNeighbor" SnapsToDevicePixels="True"/>
     </Border>
     <DockPanel Grid.Row="2" LastChildFill="True" Margin="0,9,0,5">
-     <Button x:Name="Play" Width="42" Content="▶" FontSize="14" ToolTip="Reproducir o pausar"/>
+     <Button x:Name="Play" Width="42" Content="▶" FontSize="14" ToolTip="Play or pause"/>
      <TextBlock Name="Frame" DockPanel.Dock="Right" Margin="12,0,0,0" VerticalAlignment="Center" FontFamily="Consolas" Foreground="{StaticResource muted}"/>
      <Slider x:Name="Position" Minimum="0" Maximum="1" Margin="12,0,0,0" IsSnapToTickEnabled="True" VerticalAlignment="Center"/>
     </DockPanel>
     <Grid Grid.Row="3"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-     <ComboBox x:Name="Action" Margin="0,0,5,0" Height="31" ToolTip="Animación"/>
-     <Button Name="Compare" Grid.Column="1" Height="31" Margin="5,0,0,0" Content="Ver original"/>
+     <ComboBox x:Name="Action" Margin="0,0,5,0" Height="31" ToolTip="Animation"/>
+     <Button Name="Compare" Grid.Column="1" Height="31" Margin="5,0,0,0" Content="Show original"/>
     </Grid>
     <TextBlock x:Name="Hint" Grid.Row="4" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="{StaticResource muted}" FontSize="12"/>
    </Grid>
    <Border Grid.Column="2" Background="#171C21" BorderBrush="{StaticResource fine}" BorderThickness="1,0,0,0">
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
      <StackPanel Margin="17,16,17,14" x:Name="Settings">
-      <TextBlock FontSize="17" FontWeight="SemiBold">Ajustes de la skin</TextBlock>
-      <TextBlock Style="{StaticResource caption}">Destino en el juego</TextBlock>
+      <TextBlock FontSize="17" FontWeight="SemiBold">Skin settings</TextBlock>
+      <TextBlock Style="{StaticResource caption}">Slot</TextBlock>
       <ComboBox x:Name="Target"/>
-      <TextBlock Style="{StaticResource caption}">Nombre en la armería</TextBlock>
+      <TextBlock Style="{StaticResource caption}">Armory name</TextBlock>
       <TextBox Name="Label" Foreground="White" CaretBrush="White" Background="#222A32" MaxLength="15" BorderBrush="#39444D" BorderThickness="1" Height="32" Padding="9,0" VerticalContentAlignment="Center"/>
-      <TextBlock Style="{StaticResource caption}" Text="Secuencia MDL de la acción"/>
+      <TextBlock Style="{StaticResource caption}" Text="MDL sequence for this action"/>
       <ComboBox x:Name="Sequence"/>
-      <StackPanel Name="QualityPanel"><TextBlock Style="{StaticResource caption}">Muestreo de animación</TextBlock><ComboBox x:Name="Quality"/></StackPanel>
-      <DockPanel Margin="0,13,0,4"><TextBlock x:Name="SizeText" DockPanel.Dock="Right" Foreground="{StaticResource gold}"/><TextBlock>Escala</TextBlock></DockPanel>
+      <StackPanel Name="QualityPanel"><TextBlock Style="{StaticResource caption}">Animation sampling</TextBlock><ComboBox x:Name="Quality"/></StackPanel>
+      <DockPanel Margin="0,13,0,4"><TextBlock x:Name="SizeText" DockPanel.Dock="Right" Foreground="{StaticResource gold}"/><TextBlock>Scale</TextBlock></DockPanel>
       <Slider x:Name="Zoom" Minimum="35" Maximum="180" Value="100"/>
       <DockPanel Margin="0,7,0,4"><TextBlock x:Name="XText" DockPanel.Dock="Right" Foreground="{StaticResource gold}"/><TextBlock>Horizontal</TextBlock></DockPanel>
       <Slider x:Name="Dx"/>
       <DockPanel Margin="0,7,0,4"><TextBlock x:Name="YText" DockPanel.Dock="Right" Foreground="{StaticResource gold}"/><TextBlock>Vertical</TextBlock></DockPanel>
       <Slider x:Name="Dy" Minimum="-70" Maximum="70"/>
-      <CheckBox x:Name="Flip" Content="Invertir izquierda y derecha" Margin="0,11,0,4"/>
-      <Button x:Name="Turn" Content="Girar personaje 45°" Margin="0,8,0,0" Visibility="Collapsed"/>
-      <Button x:Name="Reset" Content="Restablecer ajustes" Margin="0,9,0,0" Height="31"/>
+      <CheckBox x:Name="Flip" Content="Mirror horizontally" Margin="0,11,0,4"/>
+      <Button x:Name="Turn" Content="Rotate player 45°" Margin="0,8,0,0" Visibility="Collapsed"/>
+      <Button x:Name="Reset" Content="Reset settings" Margin="0,9,0,0" Height="31"/>
      </StackPanel>
     </ScrollViewer>
    </Border>
   </Grid>
   <Border Grid.Row="2" BorderBrush="{StaticResource fine}" BorderThickness="0,1,0,0" Background="#191F25" Padding="19,0">
    <DockPanel>
-    <Button DockPanel.Dock="Right" Name="Export" Background="{StaticResource gold}" Foreground="#12181D" Content="Compilar ROM  →" Height="43" Width="170" FontSize="14"/>
+    <Button DockPanel.Dock="Right" Name="Export" Background="{StaticResource gold}" Foreground="#12181D" Content="Build ROM  →" Height="43" Width="170" FontSize="14"/>
     <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center" Margin="10,0,24,0" Width="225">
-     <CheckBox x:Name="Expand" FontWeight="SemiBold" Content="Ampliar espacio" ToolTip="Reduce el número de poses distintas de recarga y desenfunde de las armas de serie. Conserva tiempos y resolución."/>
-     <TextBlock Margin="0,4,0,0" Text="Reduce poses de recarga y equipar" Foreground="{StaticResource muted}" FontSize="12"/>
+     <CheckBox x:Name="Expand" FontWeight="SemiBold" Content="Expand space" ToolTip="Reuse some stock reload and draw poses. Resolution and timing stay the same."/>
+     <TextBlock Margin="0,4,0,0" Text="Reuse reload and draw poses" Foreground="{StaticResource muted}" FontSize="12"/>
     </StackPanel>
-    <Button Name="Calculate" Content="Calcular" DockPanel.Dock="Right" Margin="0,0,15,0" ToolTip="Preparar los fotogramas y comprobar cuánto espacio usan las skins."/>
+    <Button Name="Calculate" Content="Calculate" DockPanel.Dock="Right" Margin="0,0,15,0" ToolTip="Prepare frames and measure their size."/>
     <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
      <TextBlock x:Name="Status" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
      <TextBlock x:Name="Capacity" Foreground="{StaticResource muted}" FontSize="12" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>

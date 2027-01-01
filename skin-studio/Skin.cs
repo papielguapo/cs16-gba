@@ -11,11 +11,11 @@ public sealed class Skin
     public static readonly string[] Names = {
         "AK-47","M4A1","Glock 18","USP","Desert Eagle","P228","Dual Elite","Five-SeveN",
         "M3","XM1014","MP5 Navy","TMP","P90","MAC-10","UMP45","Galil","FAMAS","SG 552",
-        "AUG","Scout","AWP","G3SG1","SG 550","M249","Cuchillo","Granada HE","Flash",
-        "Humo","C4","Escudo con USP","T · Terrorista","CT · Antiterrorista"
+        "AUG","Scout","AWP","G3SG1","SG 550","M249","Knife","HE grenade","Flash",
+        "Smoke","C4","Shield with USP","T · Terrorist","CT · Counter-Terrorist"
     };
-    public static readonly string[] Actions = {"Reposo","Ataque","Recarga","Equipar","Inspección"};
-    public static readonly string[] Poses = {"En guardia","Caminar","Saltar","Caer"};
+    public static readonly string[] Actions = {"Idle","Attack","Reload","Draw","Inspect"};
+    public static readonly string[] Poses = {"Guard","Walk","Jump","Fall"};
     public string Name;
     public ModelFile SourceFile;
     public Gold Model;
@@ -138,7 +138,7 @@ public sealed class Skin
                     int i=a==3?56+j:a==2?40+angle*2+j:angle*5+(a==0?0:1+j);
                     people[i]=Draw(a,Time(a,j,n),angle);
                     if(a==0 && people[i].Count(c=>c!=65535)<40)
-                        throw new InvalidDataException("El jugador queda fuera de cámara. Ajusta la escala, la posición o la pose.");
+                        throw new InvalidDataException("Player outside camera. Adjust scale, position or pose.");
                 }
             }
             People=people;ByteSize=0;
@@ -152,7 +152,7 @@ public sealed class Skin
                 for(int j=0;j<n;j++){
                     var pix=Draw(a,Time(a,j,n),0);
                     if(a==0&&pix.Count(c=>c!=65535)<60)
-                        throw new InvalidDataException("El arma no aparece en reposo. Ajusta la posición o elige otra secuencia.");
+                        throw new InvalidDataException("Weapon not visible at idle. Adjust position or sequence.");
                     var b=Pack(pix);
                     var hash=Cart.Hash(b);
                     if(!cache.ContainsKey(hash))cache.Add(hash,b);
@@ -167,7 +167,7 @@ public sealed class Skin
     // Same stream consumed by decodepose on the GBA. Frequent colours form the
     // palette. An index of 255 escapes to a verbatim RGB555 word.
     public static byte[] Pack(ushort[] pix) {
-        if(pix.Length!=38400)throw new InvalidDataException("Tamaño de fotograma incorrecto.");
+        if(pix.Length!=38400)throw new InvalidDataException("Invalid frame size.");
         var runs=new List<ushort>();var freq=new Dictionary<ushort,int>();
         var words=new List<ushort>();
         for(int p=0;p<38400;){

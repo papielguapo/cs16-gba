@@ -1,41 +1,12 @@
 # CS 1.6 para Game Boy Advance
 
-**[Descargar ROM bilingüe ES / EN](https://raw.githubusercontent.com/papielguapo/cs16-gba/main/CS16-GBA-EN-ES.gba)** · [English](README.md)
+[ROM](https://github.com/papielguapo/cs16-gba/releases/download/world-v2.0.0/CS16-GBA.gba) · [ROM y editor](https://github.com/papielguapo/cs16-gba/releases/download/world-v2.0.0/CS16-GBA-Windows.zip) · [Partida 2 contra 2 en Dust II](https://github.com/papielguapo/cs16-gba/releases/download/world-v2.0.0/CS16-Dust2-2v2.mp4) · [English](README.md)
 
-Pulsa **L en el menú principal** para cambiar de idioma. La elección se guarda al instante. Las voces y los gráficos originales se conservan. Para Skin Studio o Arcos P5 utiliza la ROM original. Las herramientas actuales no aceptan la versión bilingüe.
+El juego arranca en inglés. Pulsa **L** en el menú principal para cambiar a español. Se guarda la elección. El editor está en inglés.
 
-**[Descargar la ROM original · 32 MiB](https://raw.githubusercontent.com/papielguapo/cs16-gba/main/CS16-GBA.gba)** · **[Ver el vídeo en YouTube](https://youtu.be/SCmvJp9FAH4)** · [Guía de Link4](Guia-Link4.md)
+Pulsa **R** en el menú o **Start → R** en partida local. Ajusta la sensibilidad X e Y y la velocidad de movimiento. **Auto** ayuda en ambos ejes al mantener L sin tocar la cruceta. Dispara con R. La ayuda se desactiva en Link.
 
-Juega en Dust II con bots, rescata a los cuatro rehenes de Assault o monta un 2 contra 2 con amigos. **Link4** reúne nueve mapas en una ROM para Game Boy Advance. El multijugador por cable admite de dos a cuatro consolas y sigue en pruebas. Hemos comprobado la sincronización en emulación y falta probarla en consolas físicas.
-
-<p align="center">
-  <a href="https://youtu.be/SCmvJp9FAH4"><img src="img/link4/portada.png" width="46%" alt="Ver en YouTube la adaptación de Counter-Strike 1.6 a Game Boy Advance"></a>
-  <a href="https://youtu.be/SCmvJp9FAH4?t=94"><img src="img/link4/dust2.png" width="46%" alt="Abrir la demostración del 2 contra 2 en Dust II"></a>
-</p>
-
-[Primera partida](#primera-partida) · [Controles](#controles) · [Armería](#armería) · [Mapas](#mapas) · [Modos](#modos-de-juego) · [Cable Link](#cable-link) · [Rendimiento](#rendimiento)
-
-## CS Arcos P5 y Skin Studio
-
-**[Descargar ambos programas para Windows x64](https://github.com/papielguapo/cs16-gba/releases/download/arcos-p5-v1.0.0/Arcos-P5-Skin-Studio-win64.zip)** · [Descargas individuales y guía](https://github.com/papielguapo/cs16-gba/releases/tag/arcos-p5-v1.0.0)
-
-Abre `Arcos-P5.exe` para crear una copia de Link4 con **cs_arcos** en lugar de Assault. Elige rehenes clásicos o cuatro personajes adultos personalizados en ropa interior. Sube hasta la quinta planta y mantén Select junto a cada grupo para iniciar el rescate. Para Link, todos debéis usar la misma copia. Se probó con dos y cuatro instancias emuladas.
-
-El ZIP incluye dos herramientas independientes. Usa la ROM base con cada programa. Skin Studio y Arcos P5 no admiten aplicar un parche sobre el otro.
-
-## Skin Studio para Windows
-
-**[Descargar el editor .exe](https://github.com/papielguapo/cs16-gba/releases/download/skin-studio-v1.0.0/CS16-Skin-Studio.exe)** · [Pack con la ROM y el editor](https://github.com/papielguapo/cs16-gba/releases/download/skin-studio-v1.0.0/CS16-Skin-Studio-win64.zip) · [Guía y código del editor](skin-studio/)
-
-Abre la ROM original de Link4. Arrastra un `v_*.mdl` de CS 1.6 o un ZIP y elige su destino. Puedes añadir varias skins a una misma arma. Pulsa **Calcular** para comprobar si caben y **Compilar ROM** para crear una copia. En esa copia entra en **Armería**, elige el arma y pulsa **Select** para ir cambiando de skin. El juego recuerda tu elección.
-
-<a href="skin-studio/"><img src="img/link4/studio.png" width="840" alt="Vista previa del Butterfly en Skin Studio, con controles de posición y secuencia"></a>
-
-| Cuchillo clásico | Butterfly Vanilla | Butterfly Fade importado |
-|:---:|:---:|:---:|
-| ![Clásico](img/link4/skin-classic.png) | ![Vanilla](img/link4/skin-vanilla.png) | ![Fade](img/link4/skin-fade.png) |
-
-El límite es de 15 variantes importadas por arma, según el espacio disponible. Los personajes se eligen en Windows, uno por bando. **Ampliar espacio** es opcional y reduce las poses distintas de recarga y desenfunde de las armas de serie. Las capturas muestran una prueba con los modelos de alton1k y crazyPigeon. Las descargas públicas no incluyen sus paquetes de skins.
+En Skin Studio pulsa **Add spray**, elige una imagen PNG, JPEG o BMP y pulsa **Build ROM**. Se convierte a 32 × 32. Pulsa **Select + Start** frente a una pared cercana. Solo lo verás tú. El grafiti se sustituye al pintar de nuevo y desaparece al cambiar de ronda.
 
 ## Primera partida
 
@@ -87,7 +58,7 @@ Pulsa primero **Select**. Sin soltarlo, toca el segundo botón entre 0,1 y 0,25 
 
 ### Ayuda de mira
 
-Pulsa **R** en el menú principal. En **Ayuda de mira L**, elige **Suave**, **Media** o **Alta** y guarda con **A**. Alinea la mira horizontalmente con el enemigo y mantén **L** sin tocar la cruceta unos 0,3 segundos. Cuando aparezca **FIJADO**, la mira ajustará la altura. Mantén L y pulsa R para disparar. El humo bloquea la detección. La asistencia está desactivada en Link.
+Pulsa **R** en el menú principal. En **Ayuda de mira L**, elige **Suave**, **Media**, **Alta** o **Auto** y guarda con **A**. Alinea la mira horizontalmente con el enemigo y mantén **L** sin tocar la cruceta unos 0,3 segundos. Cuando aparezca **FIJADO**, la mira ajustará la altura. Mantén L y pulsa R para disparar. El humo bloquea la detección. La asistencia está desactivada en Link.
 
 En partida local, pulsa **Start** y luego **A** para cambiar forma, color, tamaño, grosor, separación y contorno de la mira. En la pausa, **← / →** cambia las órdenes a los bots. Puedes pedirles que te sigan, cubran una posición o vayan al objetivo.
 
@@ -179,25 +150,8 @@ Vídeo y capturas de mGBA. Algunas escenas usan posiciones e inventarios prepara
 
 ## Rendimiento
 
-| Prueba en mGBA | Media de los nueve mapas |
-|---|---:|
-| Movimiento en solitario | 15,58 FPS |
-| Combate en solitario | 15,85 FPS |
-| Giro con cuatro jugadores simulados | 13,38 FPS |
+La prueba de combate en los nueve mapas de mGBA pasó de 15,84 a 15,99 FPS de media. Las 342 vistas de referencia coincidieron en color y profundidad.
 
-**El objetivo de 30 FPS sostenidos sigue pendiente.** El contador puede subir con la cámara quieta. La [guía de rendimiento por mapa](Guia-Link4.md#rendimiento-en-los-nueve-mapas) explica los recorridos y las mediciones.
-
-En 630 vistas de referencia se conservaron el color y la profundidad del escenario respecto a Competitivo. En una comparación de la interfaz de Train cambiaron un punto del radar y un aviso de radio. Las 16 pruebas del enlace simulado dieron 38.094 comparaciones de posiciones sin discrepancias. La simulación omite el tiempo que un cable físico tarda en transmitir los datos.
-
-<details>
-<summary>Verificar la descarga original</summary>
-
-Archivo `CS16-GBA.gba` de 33 554 432 bytes. La huella SHA-256 corresponde a la ROM sin personalizar.
-
-```text
-dc20d61934476b99237678f3330c5e3f8fded4e7dac221bb1a139d6d6b1ebb37
-```
-
-</details>
+SHA-256 de la ROM · `9d097d808212bd06f14e09c5d2d51c512bc88582a2482edb0a874601b111d83d`
 
 Proyecto de aficionados de papielguapo sin afiliación oficial con Valve ni Nintendo. Counter-Strike, sus mapas, modelos, texturas y sonidos pertenecen a sus respectivos titulares.

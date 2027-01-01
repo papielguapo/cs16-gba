@@ -25,18 +25,18 @@ public sealed partial class Gold
         internal Data(byte[] bytes)
         {
             Check(bytes != null && bytes.Length >= 244 && bytes.Length <= 64 * 1024 * 1024,
-                  "tamaño no válido (máximo 64 MiB).");
+                  "invalid size (64 MiB limit).");
             Bytes = bytes;
             limit = bytes.Length;
-            Check(I(0) == 0x54534449 && I(4) == 10, "se requiere un modelo GoldSrc IDST versión 10.");
+            Check(I(0) == 0x54534449 && I(4) == 10, "GoldSrc IDST version 10 required.");
             int size = I(72);
-            Check(size >= 244 && size <= limit, "cabecera dañada o archivo incompleto.");
+            Check(size >= 244 && size <= limit, "damaged header or incomplete file.");
             limit = size;
         }
         internal int Block(int at, int n, int stride)
         {
             Check(at >= 0 && n >= 0 && at + (long)n * stride <= limit,
-                  "referencia fuera del archivo.");
+                  "reference outside file.");
             return at;
         }
         internal int I(int p) { return BitConverter.ToInt32(Bytes, Block(p,1,4)); }
@@ -45,7 +45,7 @@ public sealed partial class Gold
         internal float F(int p)
         {
             float v = BitConverter.ToSingle(Bytes,Block(p,1,4));
-            Check(Math.Abs(v) < 1000000, "valor numérico incorrecto.");
+            Check(Math.Abs(v) < 1000000, "invalid number.");
             return v;
         }
         internal string Text(int p, int n)
@@ -136,7 +136,7 @@ public sealed partial class Gold
             bool glove=name.Contains("glove");
             double factor=name.Contains("wood") ? 1.33 : name.Contains("finger") ? .73 : 1;
             Width=data.I(p+68); Height=data.I(p+72);
-            Check(Width>=1 && Width<=4096 && Height>=1 && Height<=4096, "textura fuera de rango.");
+            Check(Width>=1 && Width<=4096 && Height>=1 && Height<=4096, "texture out of range.");
             Start=data.Block(data.I(p+76),Width*Height+768,1);
             int pal=Start+Width*Height;
             for (int i=0;i<256;i++)
@@ -165,7 +165,7 @@ public sealed partial class Gold
     {
         Data d=this.model=new Data(model);
         int bones=d.I(140),seq=d.I(164);
-        Check(bones>=1 && bones<=256 && seq>=1 && seq<=4096,"esqueleto o animaciones no compatibles.");
+        Check(bones>=1 && bones<=256 && seq>=1 && seq<=4096,"unsupported skeleton or animation.");
         int boneAt=d.Block(d.I(144),bones,112);
         seqAt=d.Block(d.I(168),seq,176);
         parent=new int[bones];
@@ -174,7 +174,7 @@ public sealed partial class Gold
         {
             int p=boneAt+112*i;
             parent[i]=d.I(p+32);
-            Check(parent[i]>=-1 && parent[i]<i,"jerarquía de huesos incorrecta.");
+            Check(parent[i]>=-1 && parent[i]<i,"invalid bone hierarchy.");
             string name=d.Text(p,32).Replace('_',' ');
             if (name.EndsWith(" r hand")) hand=i;
             if (name.EndsWith(" pelvis")) pelvis=i;
@@ -191,15 +191,15 @@ public sealed partial class Gold
             int p=seqAt+176*i;
             Labels[i]=d.Text(p,32);
             Counts[i]=d.I(p+56); Fps[i]=d.F(p+32);
-            Check(Counts[i]>=0 && Counts[i]<=65536,"duración de animación no válida.");
+            Check(Counts[i]>=0 && Counts[i]<=65536,"invalid animation length.");
             if (Counts[i]==0) Counts[i]=1;
             if (Fps[i]<=0 || Fps[i]>1000) Fps[i]=30;
         }
-        Check(d.I(180)>0 || textures!=null,"faltan texturas. Incluye también el archivo T.mdl.");
+        Check(d.I(180)>0 || textures!=null,"missing textures. Include the T.mdl file.");
         Data skin=d.I(180)==0 ? new Data(textures) : d;
         int nTex=skin.I(180),refs=skin.I(192),parts=d.I(204);
         Check(nTex>=1 && nTex<=1024 && refs>=1 && refs<=4096 && parts>=1 && parts<=256,
-              "tabla de materiales o partes no válida.");
+              "invalid material or part table.");
         int texAt=skin.Block(skin.I(184),nTex,80);
         int refAt=skin.Block(skin.I(200),refs,2);
         int partAt=d.Block(d.I(208),parts,76);
@@ -210,11 +210,11 @@ public sealed partial class Gold
         {
             int bp=partAt+76*i;
             // Body value 0 and skin family 0 are the engine defaults.
-            Check(d.I(bp+64)>0,"grupo de cuerpo vacío.");
+            Check(d.I(bp+64)>0,"empty body group.");
             int m=d.Block(d.I(bp+72),1,112);
             int count=d.I(m+80),meshes=d.I(m+72);
             Check(count>=0 && count<=65535 && points.Count+count<=160000 &&
-                  meshes>=0 && meshes<=meshBudget,"modelo demasiado complejo.");
+                  meshes>=0 && meshes<=meshBudget,"model too complex.");
             meshBudget-=meshes;
             if (count==0) continue;
             int baseIndex=points.Count;
@@ -222,20 +222,20 @@ public sealed partial class Gold
             for (int j=0;j<count;j++)
             {
                 int p=verts+j*12,bone=d.Bytes[links+j];
-                Check(bone<bones,"vértice sin hueso.");
+                Check(bone<bones,"vertex without bone.");
                 points.Add(new Vertex{Base=new V(d.F(p),d.F(p+4),d.F(p+8)),Bone=bone});
             }
             int meshAt=d.Block(d.I(m+76),meshes,20);
             for (int j=0;j<meshes;j++)
             {
                 int p=meshAt+j*20,refIndex=d.I(p+8);
-                Check(refIndex>=0 && refIndex<refs,"índice de material incorrecto.");
+                Check(refIndex>=0 && refIndex<refs,"invalid material index.");
                 int texId=skin.U(refAt+2*refIndex);
-                Check(texId<nTex,"índice de textura incorrecto.");
+                Check(texId<nTex,"invalid texture index.");
                 ReadStrip(d.I(p+4),baseIndex,count,table[texId]);
             }
         }
-        Check(triangles.Count>0,"modelo sin geometría visible.");
+        Check(triangles.Count>0,"no visible geometry.");
     }
 
     void ReadStrip(int p,int baseIndex,int count,Tex texture)
@@ -245,13 +245,13 @@ public sealed partial class Gold
             int code=model.S(p); p+=2;
             if (code==0) return;
             int n=Math.Abs(code);
-            Check(n>=3 && triangles.Count+n-2<=240000,"tira de triángulos no válida o demasiado grande.");
+            Check(n>=3 && triangles.Count+n-2<=240000,"invalid or oversized triangle strip.");
             model.Block(p,n,8);
             Corner a=new Corner(),b=new Corner();
             for (int i=0;i<n;i++,p+=8)
             {
                 int k=model.U(p);
-                Check(k<count,"índice de vértice fuera de rango.");
+                Check(k<count,"vertex index out of range.");
                 Corner c=new Corner{Vertex=baseIndex+k,U=model.S(p+4),V=model.S(p+6)};
                 if (i==0) a=c;
                 if (i>=2)
@@ -270,10 +270,10 @@ public sealed partial class Gold
     {
         for (;;)
         {
-            Check(--budget>=0,"animación demasiado compleja.");
+            Check(--budget>=0,"animation too complex.");
             model.Block(p,1,2);
             int valid=model.Bytes[p],total=model.Bytes[p+1];
-            Check(valid>0 && valid<=total,"canal de animación incorrecto.");
+            Check(valid>0 && valid<=total,"invalid animation channel.");
             p+=2;
             model.Block(p,valid,2);
             if (frame<total) return model.S(p+2*Math.Min(frame,valid-1));
@@ -283,10 +283,10 @@ public sealed partial class Gold
     }
     Matrix[] Pose(int seq,double t)
     {
-        Check(seq>=0 && seq<Counts.Length && !Double.IsNaN(t),"secuencia incorrecta.");
+        Check(seq>=0 && seq<Counts.Length && !Double.IsNaN(t),"invalid sequence.");
         int h=seqAt+seq*176,n=parent.Length,blends=model.I(h+120);
-        Check(model.I(h+156)==0,"esta secuencia requiere un grupo de animación externo.");
-        Check(blends>=1 && blends<=256,"mezcla de animación incorrecta.");
+        Check(model.I(h+156)==0,"external animation group required.");
+        Check(blends>=1 && blends<=256,"invalid animation blend.");
         int anim=model.Block(model.I(h+124),blends*n,12)+12*n*(blends/2);
         double frame=Math.Max(0,Math.Min(1,t))*(Counts[seq]-1);
         int a=(int)frame, b=Math.Min(a+1,Counts[seq]-1),budget=2000000;
@@ -336,7 +336,7 @@ public sealed partial class Gold
         {
             player=isPlayer;
             Check(scale>0 && scale<=16 && Math.Abs((long)dx)<=2048 && Math.Abs((long)dy)<=2048,
-                  "escala o posición fuera de rango.");
+                  "scale or position out of range.");
             zoom=(float)scale;
             ss=player?4:2;
             width=(player?48:240)*ss;
@@ -355,7 +355,7 @@ public sealed partial class Gold
                 Vertex point=mesh.points[i];
                 V v=pose[point.Bone].Apply(point.Base);
                 Check(Math.Abs(v.X)<65536 && Math.Abs(v.Y)<65536 && Math.Abs(v.Z)<65536,
-                      "coordenadas de vértice fuera de rango.");
+                      "vertex coordinates out of range.");
                 if (player)
                 {
                     double abscissa=v.Y*cos-v.X*sin;
@@ -435,7 +435,7 @@ public sealed partial class Gold
             float det=(b.X-a.X)*(c.Y-a.Y)-(b.Y-a.Y)*(c.X-a.X);
             if (Math.Abs(det)<.00001f) return;
             budget-=(right-left+1)*(bottom-top+1);
-            Check(budget>=0,"demasiadas superficies superpuestas. Reduce la escala del modelo.");
+            Check(budget>=0,"too many overlapping surfaces. Reduce the scale.");
             float jx=(c.Y-a.Y)/det,jy=-(c.X-a.X)/det,kx=-(b.Y-a.Y)/det,ky=(b.X-a.X)/det;
             for (int y=top;y<=bottom;y++)
             {

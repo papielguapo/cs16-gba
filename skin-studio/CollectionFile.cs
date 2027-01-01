@@ -9,7 +9,7 @@ using System.Text;
 // manifest. No absolute paths, executable serialization, or extraction.
 public static class CollectionFile {
     static void Check(bool valid){
-        if(!valid)throw new InvalidDataException("Pack incompleto o incompatible. Usa un .cspack creado con Skin Studio.");
+        if(!valid)throw new InvalidDataException("Incomplete or incompatible pack. Use a Skin Studio .cspack file.");
     }
     static string Key(int id){return "model"+id.ToString("D2");}
     static void Write(ZipArchive z,string name,byte[] bytes){
@@ -18,8 +18,8 @@ public static class CollectionFile {
     public static void Save(string path,List<Skin> items,bool expand){
         Check(items.Count>0&&items.Count<=64);
         if(!path.EndsWith(".cspack",StringComparison.OrdinalIgnoreCase)||File.Exists(path))
-            throw new IOException("Elige un nombre nuevo con extensión .cspack.");
-        if(items.Any(s=>s.SourceFile==null||s.Name.Length==0))throw new InvalidDataException("Revisa los nombres de las skins.");
+            throw new IOException("Choose a new .cspack filename.");
+        if(items.Any(s=>s.SourceFile==null||s.Name.Length==0))throw new InvalidDataException("Check the skin names.");
         using(var file=new MemoryStream()){
             using(var z=new ZipArchive(file,ZipArchiveMode.Create,true))
             using(var m=new MemoryStream())
